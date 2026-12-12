@@ -173,7 +173,15 @@
               (has(x.baSkills) ? '<p class="sol-k">BA skills applied</p>' + chips(x.baSkills, true) : "") +
               (has(x.tech) ? '<p class="sol-k">Built with</p>' + chips(x.tech) : "") +
               (btns ? '<div class="sol-btns">' + btns + "</div>" : "") +
-            "</div></article>";
+            "</div>" +
+            (has(x.deliverables) ? '<div class="sol-dels"><div class="sol-dels-h"><p class="sol-k">' + esc(x.deliverablesTitle || "Deliverables") + "</p>" +
+              (has(x.deliverablesIntro) ? '<p class="sol-dels-i">' + esc(x.deliverablesIntro) + "</p>" : "") + '</div><ol class="sol-del-grid">' +
+              x.deliverables.map(function (d) {
+                var inner = '<span class="sd-code">' + esc(d.code) + '</span><span class="sd-body"><b>' + esc(d.title) + "</b><small>" + esc(d.text) + "</small></span>" +
+                  (has(d.url) ? '<span class="sd-go" aria-hidden="true">↗</span>' : '<span class="sd-soon">Coming soon</span>');
+                return "<li>" + (has(d.url) ? '<a class="sd" href="' + esc(d.url) + '" target="_blank" rel="noopener">' + inner + "</a>" : '<div class="sd">' + inner + "</div>") + "</li>";
+              }).join("") + "</ol></div>" : "") +
+            "</article>";
         }).join("");
       } else { var ss = $("#solutions"); if (ss) ss.hidden = true; }
     }

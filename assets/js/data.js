@@ -367,7 +367,15 @@ window.portfolioData = {
       baSkills: ["Requirements Engineering", "User Stories", "Acceptance Criteria", "Traceability", "Gap Analysis", "Human-in-the-loop AI"],
       tech: ["Next.js", "TypeScript", "Tailwind CSS", "Anthropic API", "Vercel"],
       demo: "https://amadursinsight.vercel.app",
-      github: "https://github.com/Adusmichael/amadursinsight"
+      github: "https://github.com/Adusmichael/amadursinsight",
+      deliverablesTitle: "Hackathon deliverables",
+      deliverablesIntro: "The four outputs required by the 10Alytics Hackathon brief — keep human oversight in the workflow and show how AI redefines the BA role.",
+      deliverables: [
+        { code: "A", title: "Working prototype", text: "Live AI requirements analyst: notes in, governed first-draft BRD out.", url: "https://amadursinsight.vercel.app" },
+        { code: "B", title: "AS-IS & TO-BE workflow maps", text: "Manual BA cycle vs an AI-augmented flow with a human checkpoint lane and sign-off gate.", url: "https://amadursinsight.vercel.app/deliverables/process-maps.html" },
+        { code: "C", title: "Human-in-the-loop safeguard protocol", text: "Six mechanisms that keep a named human accountable for every requirement — and their limits.", url: "https://amadursinsight.vercel.app/deliverables/safeguard-protocol.html" },
+        { code: "D", title: "BA reskilling brief", text: "Where reclaimed drafting time goes: Requirements Architect, Strategic Facilitator, Quality Governor.", url: "https://amadursinsight.vercel.app/deliverables/reskilling-brief.html" }
+      ]
     },
     {
       name: "REMTA Workforce Resilience Platform",

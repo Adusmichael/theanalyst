@@ -862,7 +862,6 @@ main, .site-footer { position: relative; }
   .solution.flip .sol-shot { order: 0; }
   .sol-shot { position: static; }
 }
-@media (min-width: 901px) { .sol-shot { position: sticky; top: calc(var(--header-h) + 24px); } }
 
 /* ---- extra case-study sections: gaps, fishbone, features, BRD, stories, sprints ---- */
 .gap-table .g-asis { color: var(--danger); }
@@ -901,3 +900,19 @@ main, .site-footer { position: relative; }
 .sprint-row ul li { padding-left: 14px; position: relative; }
 .sprint-row ul li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-size: .8rem; }
 @media print { .fb-cat, .feat-grid li, .story, .sprint-row > li, .brd { break-inside: avoid; page-break-inside: avoid; } }
+
+/* solution deliverables strip */
+.sol-dels { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 22px; margin-top: 4px; }
+.sol-dels-h .sol-k { margin-top: 0; }
+.sol-dels-i { margin: 0 0 14px; color: var(--muted); font-size: .9rem; max-width: 60em; }
+.sol-del-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.sd { position: relative; display: flex; gap: 12px; align-items: flex-start; height: 100%; padding: 14px 34px 14px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); transition: border-color .2s, transform .2s var(--ease); }
+a.sd:hover { border-color: var(--accent); transform: translateY(-2px); }
+.sd-code { flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: .9rem; background: var(--accent); color: var(--accent-ink); }
+.sd-body b { display: block; font-size: .9rem; line-height: 1.3; }
+.sd-body small { display: block; margin-top: 4px; font-size: .8rem; color: var(--muted); line-height: 1.45; }
+.sd-go { position: absolute; top: 12px; right: 12px; color: var(--muted); font-weight: 700; }
+a.sd:hover .sd-go { color: var(--accent); }
+.sd-soon { position: absolute; top: 12px; right: 10px; font-size: .66rem; font-weight: 700; color: var(--muted); }
+@media (max-width: 1080px) { .sol-del-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .sol-del-grid { grid-template-columns: 1fr; } }
