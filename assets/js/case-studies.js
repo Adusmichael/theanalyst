@@ -14,6 +14,347 @@
 
 window.caseStudies = {
 
+  /* ===================================================================== TELEMEDICINE */
+  "telemedicine-platform": {
+    summary: "End-to-end business analysis for City MedBridge Clinic, where rising demand had pushed appointment waits to 5 days and no-shows to 25%. The work ran from stakeholder analysis and current-state assessment through gap analysis, requirements engineering and a business case, to a prioritised product backlog, user stories and a three-sprint Agile delivery plan for a secure telemedicine platform with online booking, video consultations, e-prescriptions and EHR integration.",
+    problem: "City MedBridge Clinic faced growing demand with limited appointment availability. Booking and rescheduling depended on telephone calls, communication between patients and clinicians was inefficient, and clinical and administrative teams were under increasing pressure — hurting patient experience, efficiency and access to care.",
+    problemStats: [
+      { v: "5 days", k: "Average wait for an appointment" },
+      { v: "25%", k: "Patients missing appointments" },
+      { v: "78%", k: "Patient satisfaction" },
+      { v: "High", k: "Volume of booking & rescheduling calls" }
+    ],
+    objectives: [
+      "Improve patient access to healthcare services.",
+      "Reduce missed appointments.",
+      "Increase consultation capacity.",
+      "Improve operational efficiency.",
+      "Enhance patient experience.",
+      "Enable secure video consultations.",
+      "Provide online appointment booking.",
+      "Integrate with Electronic Health Records and support e-prescriptions."
+    ],
+    stakeholders: [
+      { name: "Clinic Management", interest: "Operational performance and service quality", power: "High", int: "High", q: "mc" },
+      { name: "Physicians", interest: "Patient history before consultations; digital clinical documentation", power: "High", int: "High", q: "mc" },
+      { name: "Reception Staff", interest: "Fewer booking calls; visibility of scheduling", power: "Medium", int: "High", q: "mc" },
+      { name: "Compliance & Data Protection", interest: "HIPAA compliance and data privacy controls", power: "High", int: "Medium", q: "ks" },
+      { name: "IT Team", interest: "Platform implementation and support", power: "High", int: "Medium", q: "ks" },
+      { name: "EHR Integration Team", interest: "Clinical system integration", power: "Medium", int: "Medium", q: "ki" },
+      { name: "Patients", interest: "Convenient, secure access and easy booking", power: "Low", int: "High", q: "ki" }
+    ],
+    asis: {
+      intro: "Every appointment is arranged by telephone and every consultation happens in person, so access is limited by phone lines, clinic rooms and staff time.",
+      steps: [
+        { t: "Patient calls clinic to request appointment", pain: "Phone dependency" },
+        { t: "Reception manually checks availability", pain: "Admin workload" },
+        { t: "Appointment scheduled by phone" },
+        { t: "Confirmation sent to patient" },
+        { t: "Patient attends in person", pain: "25% no-shows" },
+        { t: "Clinical notes documented manually" },
+        { t: "Follow-up arranged separately", pain: "Inconsistent follow-up" }
+      ],
+      limitations: [
+        "High dependency on telephone communication",
+        "Significant administrative workload",
+        "Poor appointment flexibility and patient convenience",
+        "High no-show rates with no automated reminders"
+      ]
+    },
+    approach: [
+      { name: "Stakeholder Analysis", how: "Mapped patient, clinical, administrative, compliance and technical stakeholders and their needs." },
+      { name: "Current State Assessment", how: "Reviewed the phone-based booking and in-person consultation process end to end." },
+      { name: "Process Mapping", how: "Produced AS-IS and TO-BE process maps for booking, consultation and follow-up." },
+      { name: "Gap Analysis", how: "Classified gaps across process, technology and data." },
+      { name: "Requirements Elicitation", how: "Captured functional and non-functional requirements, including compliance." },
+      { name: "Business Case Analysis", how: "Built the case for a telemedicine platform against access and efficiency goals." },
+      { name: "Solution Evaluation", how: "Assessed the proposed feature set against stakeholder needs." },
+      { name: "Agile Backlog Creation", how: "Turned requirements into features, user stories, acceptance criteria and a sprint plan." }
+    ],
+    timeline: [
+      { t: "Discovery", d: "Frame access, wait-time and no-show problems." },
+      { t: "Stakeholder analysis", d: "Stakeholder matrix and RACI." },
+      { t: "Current state", d: "AS-IS map of booking and consultation." },
+      { t: "Gap analysis", d: "Process, technology and data gaps." },
+      { t: "Business case", d: "Case for a telemedicine platform." },
+      { t: "Requirements", d: "FR, NFR and features catalogue." },
+      { t: "Backlog & stories", d: "User stories and acceptance criteria." },
+      { t: "Sprint plan", d: "Three-sprint Agile delivery plan." }
+    ],
+    gaps: [
+      { area: "Process", asis: "Scheduling dependent on phone calls; inconsistent follow-up; manual patient communication", tobe: "Self-service booking, automated reminders and scheduled follow-up" },
+      { area: "Technology", asis: "No telemedicine capability; no patient self-service; no automated reminders", tobe: "Secure video consultations, patient portal and automated notifications" },
+      { area: "Data", asis: "Limited appointment analytics; no real-time view of patient engagement", tobe: "Analytics dashboard with real-time appointment and engagement data" }
+    ],
+    findings: [
+      "Appointment scheduling was heavily dependent on phone calls.",
+      "Follow-up management was inconsistent and patient communication manual.",
+      "The clinic had no telemedicine, self-service or automated reminder capability.",
+      "Limited appointment analytics meant no real-time view of patient engagement."
+    ],
+    tobe: {
+      intro: "Patients book, prepare for and attend appointments online, clinicians document and prescribe digitally, and the EHR stays up to date automatically.",
+      steps: [
+        { t: "Patient creates account", n: true },
+        { t: "Books appointment online", n: true },
+        { t: "Automated reminders sent", n: true },
+        { t: "Completes symptom questionnaire", n: true },
+        { t: "Secure video consultation", n: true },
+        { t: "Clinical notes captured digitally", n: true },
+        { t: "E-prescription generated", n: true },
+        { t: "EHR updated automatically", n: true },
+        { t: "Follow-up reminders issued", n: true }
+      ]
+    },
+    features: [
+      "Patient Registration & Consent", "Online Appointment Booking", "Automated Appointment Reminders", "Patient Symptom Forms",
+      "Secure Video Consultation", "Clinical Documentation", "Electronic Prescription Management", "Follow-Up Scheduling",
+      "EHR Integration", "Analytics Dashboard"
+    ],
+    fr: [
+      { t: "User registration and authentication.", p: "Must" },
+      { t: "Appointment booking and management, including cancellations.", p: "Must" },
+      { t: "Video consultation capability.", p: "Must" },
+      { t: "E-prescription functionality.", p: "Must" },
+      { t: "EHR synchronisation.", p: "Must" },
+      { t: "Automated notifications and reminders.", p: "Must" },
+      { t: "Reporting dashboard for clinic management.", p: "Should" }
+    ],
+    nfr: [
+      { c: "Compliance", t: "HIPAA compliance." },
+      { c: "Security", t: "Secure authentication and secure storage of patient information." },
+      { c: "Availability", t: "System availability ≥ 99.9%." },
+      { c: "Usability", t: "Responsive user experience across devices." },
+      { c: "Scalability", t: "Scales for future growth in patient volume." }
+    ],
+    userStories: [
+      { as: "patient", want: "to book appointments online", so: "I can access healthcare services conveniently" },
+      { as: "physician", want: "access to patient history before consultations", so: "I can provide informed clinical care" },
+      { as: "clinic manager", want: "dashboard reports", so: "I can monitor telemedicine performance" }
+    ],
+    sprints: [
+      { n: "Sprint 1", t: "Patient Registration & Consent", items: ["Registration", "Login", "User profiles", "Consent capture"] },
+      { n: "Sprint 2", t: "Appointment Management", items: ["Booking", "Scheduling", "Cancellations", "Reminders"] },
+      { n: "Sprint 3", t: "Consultation & Integration", items: ["Video consultations", "Clinical notes", "E-prescriptions", "EHR integration", "Reporting"] }
+    ],
+    recommendations: [
+      "Implement a secure telemedicine platform delivered in three Agile sprints.",
+      "Launch online booking with automated reminders first to tackle no-shows early.",
+      "Integrate video consultations, clinical notes and e-prescriptions with the EHR.",
+      "Give clinic management a reporting dashboard to track KPIs from go-live.",
+      "Build compliance and data protection into every sprint, not at the end."
+    ],
+    outcomes: [
+      { t: "Improved access to care", i: "heart" },
+      { t: "Faster appointment scheduling", i: "clock" },
+      { t: "Reduced administrative workload", i: "cycle" },
+      { t: "Increased clinician productivity", i: "trend" },
+      { t: "Better scheduling visibility", i: "eye" },
+      { t: "Supports digital transformation goals", i: "check" }
+    ],
+    risks: [
+      { r: "Patients with low digital confidence excluded", l: "High", m: "Keep phone and in-person routes; simple onboarding and help guides." },
+      { r: "EHR integration delays", l: "Medium", m: "Engage the EHR integration team in Sprint 1; integration testing before Sprint 3." },
+      { r: "Compliance or data protection gaps", l: "High", m: "Compliance acceptance criteria on every story; review before go-live." },
+      { r: "Clinician adoption", l: "Medium", m: "Involve physicians in design and UAT; training before launch." }
+    ],
+    kpis: [
+      { m: "Appointment wait time", base: "5 days", target: "2 days", dir: "down", how: "Request to appointment" },
+      { m: "No-show rate", base: "25%", target: "< 10%", dir: "down", how: "Missed ÷ booked appointments" },
+      { m: "Administrative calls", base: "High", target: "Reduce by 50%", dir: "down", how: "Booking-related calls" },
+      { m: "Patient satisfaction", base: "78%", target: "95%", dir: "up", how: "Patient survey" },
+      { m: "Appointment capacity", base: "Baseline", target: "+30%", dir: "up", how: "Appointments per week" }
+    ],
+    deliverables: [
+      { t: "Stakeholder Analysis Matrix", anchor: "stakeholders" },
+      { t: "Business Case", anchor: "recommendations" },
+      { t: "RACI Matrix", anchor: "stakeholders" },
+      { t: "Product Features Catalogue", anchor: "features" },
+      { t: "AS-IS Process Map", anchor: "asis" },
+      { t: "TO-BE Process Map", anchor: "tobe" },
+      { t: "User Stories & Acceptance Criteria", anchor: "stories" },
+      { t: "Product Backlog & Sprint Plan", anchor: "sprints" }
+    ],
+    skillGroups: [
+      { g: "Analysis", items: ["Stakeholder Management", "Process Mapping", "Gap Analysis", "Business Case"] },
+      { g: "Agile & requirements", items: ["Requirements Engineering", "User Stories", "Acceptance Criteria", "Product Backlog Management", "Agile Delivery"] },
+      { g: "HealthTech", items: ["Telehealth Solutions", "Healthcare IT", "EHR Integration", "Digital Transformation"] }
+    ]
+  },
+
+  /* ===================================================================== MEDBRIDGE PHARMACY */
+  "medbridge-pharmacy-delivery": {
+    summary: "Process improvement analysis of MedBridge Pharmacy's routine medication home-delivery service. Deliveries were taking up to 7 days against a 3-day target, 12% of orders had capture errors and staff could see only 40% of active order statuses. Gap analysis and a fishbone root cause analysis traced the problems to manual order capture, multiple hand-offs and no central tracking. The recommended centralised delivery management solution adds automated tracking, real-time status, notifications and performance dashboards.",
+    problem: "Patients order medication by telephone or email for routine home delivery. Orders are recorded manually, delivery is coordinated through calls and emails, and patients chase the pharmacy for updates — creating delays, errors, extra administrative work and frustrated customers.",
+    problemStats: [
+      { v: "7 days", k: "Routine delivery time (target 3 days)" },
+      { v: "12%", k: "Orders with capture errors" },
+      { v: "40%", k: "Active orders visible to staff" },
+      { v: "Frequent", k: "Patient follow-up calls for updates" }
+    ],
+    objectives: [
+      "Reduce routine delivery time from 7 days to 3 days.",
+      "Reduce order-information errors.",
+      "Improve order visibility.",
+      "Reduce customer follow-up requests.",
+      "Improve delivery reliability.",
+      "Improve operational efficiency.",
+      "Increase customer satisfaction."
+    ],
+    stakeholders: [
+      { name: "Pharmacy Management", interest: "Reporting visibility and performance", power: "High", int: "High", q: "mc" },
+      { name: "Pharmacy Staff", interest: "Accurate order capture and tracking", power: "Medium", int: "High", q: "mc" },
+      { name: "Delivery Team", interest: "Clear, scheduled delivery runs", power: "Medium", int: "High", q: "mc" },
+      { name: "Customer Service Team", interest: "Fewer status-chasing calls", power: "Medium", int: "High", q: "ki" },
+      { name: "Patients", interest: "Timely delivery and status updates", power: "Low", int: "High", q: "ki" },
+      { name: "Medication Suppliers", interest: "Predictable stock demand", power: "Medium", int: "Low", q: "mo" }
+    ],
+    asis: {
+      intro: "Orders arrive by phone or email and pass through several manual hand-offs. There is no central tracking, so neither staff nor patients can see where an order is.",
+      steps: [
+        { t: "Patient orders by phone or email", pain: "Multiple channels" },
+        { t: "Staff records order manually", pain: "12% capture errors" },
+        { t: "Staff checks stock availability" },
+        { t: "Pharmacy checks medication requirements" },
+        { t: "Staff prepares order" },
+        { t: "Delivery coordinated by calls & emails", pain: "No central tracking" },
+        { t: "Driver transports medication" },
+        { t: "Patient calls for status updates", pain: "40% visibility" },
+        { t: "Delivered within up to 7 days", pain: "Long turnaround" }
+      ],
+      limitations: [
+        "Manual order capture",
+        "Lack of central tracking",
+        "Multiple communication channels",
+        "Poor order visibility",
+        "High order-correction workload",
+        "Long delivery time"
+      ]
+    },
+    approach: [
+      { name: "Stakeholder Analysis", how: "Identified internal and external stakeholders and their needs from the delivery service." },
+      { name: "AS-IS Process Mapping", how: "Mapped the order-to-delivery journey and marked each pain point." },
+      { name: "Gap Analysis", how: "Compared current performance with targets for speed, accuracy, visibility and communication." },
+      { name: "Root Cause Analysis", how: "Used a fishbone diagram across people, process, technology, information and management." },
+      { name: "Requirements Elicitation", how: "Captured business, stakeholder, functional and non-functional requirements." },
+      { name: "BRD Development", how: "Documented requirements in a Business Requirements Document." },
+      { name: "TO-BE Process Mapping", how: "Designed a centralised, automated future-state delivery process." }
+    ],
+    timeline: [
+      { t: "Discovery", d: "Frame delivery delays and errors." },
+      { t: "Stakeholder analysis", d: "Internal and external stakeholders." },
+      { t: "AS-IS mapping", d: "Order-to-delivery journey." },
+      { t: "Gap analysis", d: "Current versus target performance." },
+      { t: "Root cause analysis", d: "Fishbone across five categories." },
+      { t: "BRD", d: "Business requirements document." },
+      { t: "TO-BE design", d: "Centralised delivery process." }
+    ],
+    gaps: [
+      { area: "Delivery speed", asis: "7-day delivery turnaround", tobe: "3-day delivery target", gap: "Delivery process inefficiency" },
+      { area: "Accuracy", asis: "12% order capture errors", tobe: "< 2% error rate", gap: "Input validation issues" },
+      { area: "Visibility", asis: "40% visibility into active orders", tobe: "Full order visibility", gap: "Tracking gap" },
+      { area: "Communication", asis: "Frequent customer enquiries", tobe: "Automated notifications", gap: "Communication gap" },
+      { area: "Status updates", asis: "Manual status checks", tobe: "Real-time status updates", gap: "Technology gap" }
+    ],
+    fishbone: [
+      { cat: "People", items: ["Manual order recording", "Inconsistent communication"] },
+      { cat: "Process", items: ["Multiple hand-offs", "No standardised tracking process"] },
+      { cat: "Technology", items: ["No central order management system", "No customer tracking capability"] },
+      { cat: "Information", items: ["Inaccurate order data", "Limited visibility"] },
+      { cat: "Management", items: ["Limited performance monitoring"] }
+    ],
+    fishboneEffect: "Slow, error-prone deliveries",
+    findings: [
+      "The primary gaps were process inefficiency, information visibility and limited automation.",
+      "Manual order recording drove the 12% capture-error rate.",
+      "No central order management meant only 40% of orders were visible to staff.",
+      "Without notifications, patients had to call to find out where their order was."
+    ],
+    tobe: {
+      intro: "Orders are captured once in a central system, validated automatically and tracked in real time, with patients updated at each step.",
+      steps: [
+        { t: "Patient orders online or by phone" },
+        { t: "Order captured centrally", n: true },
+        { t: "Automatic stock validation", n: true },
+        { t: "Pharmacy review completed" },
+        { t: "Real-time order status generated", n: true },
+        { t: "Delivery scheduled automatically", n: true },
+        { t: "Automated customer updates sent", n: true },
+        { t: "Delivery completed & confirmed" },
+        { t: "Customer feedback captured", n: true }
+      ]
+    },
+    brd: [
+      { g: "Business requirements", items: ["Reduce delivery turnaround times.", "Improve order accuracy.", "Increase customer satisfaction.", "Improve operational visibility."] },
+      { g: "Stakeholder requirements", items: ["Patients require delivery updates.", "Staff require accurate order tracking.", "Management requires reporting visibility."] }
+    ],
+    fr: [
+      { t: "Order status tracking.", p: "Must" },
+      { t: "Delivery notifications to patients.", p: "Must" },
+      { t: "Stock availability checks.", p: "Must" },
+      { t: "Delivery scheduling.", p: "Must" },
+      { t: "Customer communication portal.", p: "Should" }
+    ],
+    nfr: [
+      { c: "Availability", t: "System available during pharmacy operating hours and beyond." },
+      { c: "Security", t: "Patient and order data protected." },
+      { c: "Accuracy", t: "Validated order data at the point of capture." },
+      { c: "Reliability", t: "Consistent delivery scheduling and notifications." },
+      { c: "Timeliness", t: "Real-time information updates." }
+    ],
+    recommendations: [
+      "Implement a centralised digital delivery management solution.",
+      "Automate order tracking with real-time status visibility.",
+      "Send automated delivery notifications to patients.",
+      "Improve stock management with automatic availability checks.",
+      "Introduce performance monitoring dashboards for management."
+    ],
+    outcomes: [
+      { t: "Faster medication delivery", i: "clock" },
+      { t: "Reduced order errors", i: "check" },
+      { t: "Improved delivery visibility", i: "eye" },
+      { t: "Reduced customer support workload", i: "cycle" },
+      { t: "Increased patient satisfaction", i: "heart" },
+      { t: "Improved operational efficiency", i: "trend" }
+    ],
+    risks: [
+      { r: "Staff revert to manual workarounds", l: "Medium", m: "Train staff, retire parallel spreadsheets, monitor usage." },
+      { r: "Patients without online access", l: "Medium", m: "Keep telephone ordering, captured into the same central system." },
+      { r: "Inaccurate stock data undermines validation", l: "Medium", m: "Stock data clean-up before go-live; regular reconciliation." },
+      { r: "Data protection breach", l: "Low", m: "Role-based access and secure notification content." }
+    ],
+    kpis: [
+      { m: "Routine delivery time", base: "7 days", target: "3 days", dir: "down", how: "Order to delivery" },
+      { m: "Order capture error rate", base: "12%", target: "< 2%", dir: "down", how: "Orders needing correction" },
+      { m: "Order visibility", base: "40%", target: "100%", dir: "up", how: "Active orders with live status" },
+      { m: "Follow-up calls", base: "Frequent", target: "Reduce", dir: "down", how: "Status enquiries per week" },
+      { m: "Customer satisfaction", base: "—", target: "Increase", dir: "up", how: "Post-delivery feedback" }
+    ],
+    lifecycle: { title: "SDLC overview", phases: [
+      { n: "Planning", a: ["Scope", "Stakeholders"] },
+      { n: "Requirements", a: ["BRD", "FR & NFR"] },
+      { n: "Design", a: ["Central order flow", "Notifications"] },
+      { n: "Development", a: ["Configure system", "Stock integration"] },
+      { n: "Testing", a: ["Order scenarios", "UAT with staff"] },
+      { n: "Deployment", a: ["Training", "Go-live"] },
+      { n: "Maintenance", a: ["KPI dashboards", "Continuous improvement"] }
+    ]},
+    deliverables: [
+      { t: "Stakeholder analysis", anchor: "stakeholders" },
+      { t: "AS-IS process map", anchor: "asis" },
+      { t: "Gap analysis", anchor: "gaps" },
+      { t: "Root cause (fishbone) analysis", anchor: "rootcause" },
+      { t: "TO-BE process map", anchor: "tobe" },
+      { t: "Business Requirements Document", anchor: "requirements" }
+    ],
+    skillGroups: [
+      { g: "Analysis", items: ["Gap Analysis", "Root Cause Analysis", "Process Mapping", "Stakeholder Analysis"] },
+      { g: "Requirements", items: ["Requirements Engineering", "BRD Development", "Requirements Elicitation"] },
+      { g: "Healthcare", items: ["Pharmacy Operations", "Healthcare Operations Improvement"] }
+    ]
+  },
+
+
   /* ===================================================================== 1 */
   "northlake-specimen-tracking": {
     summary: "Business analysis engagement for Northlake Community Hospital to reduce specimen identification errors and strengthen patient safety. Analysis of the end-to-end specimen journey traced repeat collections, delayed results and near misses to manual labelling and verification. The recommended solution — a CAD 18,500 barcode-enabled specimen tracking pilot — introduces wristband scanning, automatic matching, exception logging and chain-of-custody tracking.",

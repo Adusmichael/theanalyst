@@ -468,6 +468,11 @@
     x: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
     file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>',
     print: '<path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/>',
+    fish: '<path d="M3 12h14M7 12 4 7M7 12l-3 5M11 12 8 7M11 12l-3 5M15 12l-3-5M15 12l-3 5"/><path d="M17 9h4v6h-4z"/>',
+    gap: '<path d="M3 7h7v10H3zM14 7h7v10h-7z"/><path d="M10 12h4" stroke-dasharray="2 2"/>',
+    grid: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
+    story: '<path d="M4 4h16v13H8l-4 4z"/><path d="M8 9h8M8 13h5"/>',
+    sprint: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
     server: '<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>'
   };
   function ci(n, cls) { return '<svg class="' + (cls || "ci") + '" viewBox="0 0 24 24" aria-hidden="true">' + (CI[n] || CI.check) + "</svg>"; }
@@ -549,6 +554,19 @@
     if (has(C.timeline)) add("timeline", "calendar", "BA activity timeline",
       '<ol class="bat">' + C.timeline.map(function (t, i) { return '<li><span class="bat-n">' + (i + 1) + '</span><div><b>' + esc(t.t) + "</b><span>" + esc(t.d) + "</span></div></li>"; }).join("") + "</ol>");
 
+    if (has(C.gaps)) {
+      var hasGapCol = C.gaps.some(function (g) { return has(g.gap); });
+      add("gaps", "gap", "Gap analysis",
+        '<div class="tbl-wrap"><table class="cs-table gap-table"><thead><tr><th style="width:130px">Area</th><th>Current state (AS-IS)</th><th>Desired state (TO-BE)</th>' + (hasGapCol ? "<th>Gap</th>" : "") + "</tr></thead><tbody>" +
+        C.gaps.map(function (g) {
+          return "<tr><td><b>" + esc(g.area) + '</b></td><td class="g-asis">' + esc(g.asis) + '</td><td class="g-tobe">' + esc(g.tobe) + "</td>" + (hasGapCol ? '<td><span class="gap-pill">' + esc(g.gap) + "</span></td>" : "") + "</tr>";
+        }).join("") + "</tbody></table></div>");
+    }
+    if (has(C.fishbone)) add("rootcause", "fish", "Root cause analysis (fishbone)",
+      '<div class="fishbone"><div class="fb-grid">' + C.fishbone.map(function (b) {
+        return '<div class="fb-cat"><b>' + esc(b.cat) + "</b><ul>" + b.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul></div>";
+      }).join("") + '</div><div class="fb-spine"><span class="fb-line"></span><span class="fb-effect">' + ci("alert", "ci-s") + esc(C.fishboneEffect || "Problem") + "</span></div></div>");
+
     if (has(C.findings)) add("findings", "bulb", "Key findings",
       '<div class="find-grid">' + C.findings.map(function (f, i) { return '<div class="find"><span class="find-n">' + pad(i + 1) + "</span><p>" + esc(f) + "</p></div>"; }).join("") + "</div>");
 
@@ -556,12 +574,26 @@
       '<p class="cs-text">' + esc(C.tobe.intro) + "</p>" +
       '<div class="diagram diagram-good"><p class="diagram-l">TO-BE process · <span class="teal">new or automated steps highlighted</span></p>' + flowDiagram(C.tobe.steps, "tobe") + "</div>");
 
+    if (has(C.features)) add("features", "grid", "Product features catalogue",
+      '<ol class="feat-grid">' + C.features.map(function (f, i) { return '<li><span>F' + (i + 1) + "</span>" + esc(f) + "</li>"; }).join("") + "</ol>");
+
     if (has(C.fr) || has(C.nfr)) add("requirements", "list", "Requirements summary",
+      (has(C.brd) ? '<div class="brd-grid">' + C.brd.map(function (g) { return '<div class="brd"><b>' + esc(g.g) + "</b>" + bullets(g.items, "check", "b-teal") + "</div>"; }).join("") + "</div>" : "") +
       (has(C.fr) ? '<h3 class="cs-h3">' + ci("list", "ci-s") + 'Functional requirements</h3><div class="tbl-wrap"><table class="cs-table"><thead><tr><th style="width:74px">ID</th><th>Requirement</th><th style="width:90px">Priority</th></tr></thead><tbody>' +
         C.fr.map(function (r, i) { return '<tr><td class="mono">FR-' + pad(i + 1) + "</td><td>" + esc(r.t) + '</td><td><span class="mo mo-' + r.p.toLowerCase() + '">' + esc(r.p) + "</span></td></tr>"; }).join("") + "</tbody></table></div>" : "") +
       (has(C.nfr) ? '<h3 class="cs-h3">' + ci("shield", "ci-s") + 'Non-functional requirements</h3><div class="tbl-wrap"><table class="cs-table"><thead><tr><th style="width:74px">ID</th><th style="width:150px">Category</th><th>Requirement</th></tr></thead><tbody>' +
         C.nfr.map(function (r, i) { return '<tr><td class="mono">NFR-' + pad(i + 1) + "</td><td><b>" + esc(r.c) + "</b></td><td>" + esc(r.t) + "</td></tr>"; }).join("") + "</tbody></table></div>" : "") +
       '<p class="cs-note">Priority uses MoSCoW (Must, Should, Could, Won\'t).</p>');
+
+    if (has(C.userStories)) add("stories", "story", "User stories",
+      '<div class="story-grid">' + C.userStories.map(function (u, i) {
+        return '<div class="story"><span class="story-n">US-' + pad(i + 1) + '</span><p><b>As a</b> ' + esc(u.as) + ",<br><b>I want</b> " + esc(u.want) + ",<br><b>so that</b> " + esc(u.so) + ".</p></div>";
+      }).join("") + "</div>");
+
+    if (has(C.sprints)) add("sprints", "sprint", "Agile delivery plan",
+      '<ol class="sprint-row">' + C.sprints.map(function (sp) {
+        return '<li><span class="sp-n">' + esc(sp.n) + "</span><b>" + esc(sp.t) + '</b><ul>' + sp.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul></li>";
+      }).join("") + "</ol>");
 
     if (has(C.recommendations)) add("recommendations", "check", "Recommendations", bullets(C.recommendations, "check", "b-teal cs-recs"));
 

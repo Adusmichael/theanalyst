@@ -39,7 +39,7 @@ window.portfolioData = {
   /* Small stats shown in the hero */
   heroStats: [
     { value: "3+", label: "Years of experience" },
-    { value: "6", label: "Portfolio projects" },
+    { value: "8", label: "Portfolio projects" },
     { value: "NHS", label: "Healthcare background" }
   ],
 
@@ -60,7 +60,7 @@ window.portfolioData = {
   highlights: [
     "Healthcare Professional",
     "HealthTech Business Analyst",
-    "6 Portfolio Projects",
+    "8 Portfolio Projects",
     "Digital Transformation Enthusiast",
     "Information Governance Experience",
     "10Alytics Healthcare Business Analysis Program"
@@ -192,7 +192,9 @@ window.portfolioData = {
       summary: "Completed practical Healthcare Business Analysis training focused on analysing business problems, mapping processes, gathering requirements, developing business cases, and supporting digital transformation initiatives.",
       highlightsTitle: "Portfolio deliverables",
       highlights: [
+        "Telemedicine Platform Implementation (Capstone)",
         "Northlake Specimen Tracking Project",
+        "MedBridge Pharmacy Drug Delivery Process Improvement",
         "OPD Registration Digital Transformation",
         "Appointment Booking Process Improvement",
         "Healthcare IT Ecosystem Analysis",
@@ -225,6 +227,20 @@ window.portfolioData = {
      sections are hidden. Do not add results or numbers you cannot evidence. */
   projects: [
     {
+      id: "telemedicine-platform",
+      featured: true,
+      title: "Telemedicine Platform Implementation for City MedBridge Clinic",
+      shortTitle: "Telemedicine Platform Implementation",
+      category: "HealthTech · Agile Delivery",
+      context: "10Alytics Healthcare Business Analysis Program — Capstone",
+      image: "assets/images/project-07.svg",
+      summary: "End-to-end business analysis for a clinic facing 5-day appointment waits and a 25% no-show rate — from stakeholder analysis and business case to requirements, user stories and a three-sprint Agile delivery plan for a secure telemedicine platform.",
+      skills: ["Requirements Engineering", "Agile Delivery", "User Stories", "Acceptance Criteria", "Stakeholder Management", "Process Mapping", "Product Backlog"],
+      tools: [], role: "", methodology: "Agile (Scrum)", dataSource: "Case-study data",
+      caseStudy: { problem: "", objective: "", approach: "", analysis: [], findings: [], recommendations: [], outcome: "", impact: "" },
+      links: { document: "", github: "", dashboard: "" }
+    },
+    {
       id: "northlake-specimen-tracking",
       featured: true,
       title: "Northlake Community Hospital – Safer Specimen Identification & Laboratory Tracking",
@@ -248,6 +264,20 @@ window.portfolioData = {
         outcome: "",          // TODO
         impact: ""            // TODO: only real, evidenced impact
       },
+      links: { document: "", github: "", dashboard: "" }
+    },
+    {
+      id: "medbridge-pharmacy-delivery",
+      featured: true,
+      title: "Drug Delivery Process Improvement at MedBridge Pharmacy",
+      shortTitle: "Pharmacy Drug Delivery Process Improvement",
+      category: "Process Improvement · Gap Analysis",
+      context: "10Alytics Healthcare Business Analysis Program",
+      image: "assets/images/project-08.svg",
+      summary: "Process improvement for a pharmacy home-delivery service where routine deliveries took up to 7 days against a 3-day target, 12% of orders had capture errors and staff could see only 40% of order statuses — using gap analysis, a fishbone root cause analysis and a BRD.",
+      skills: ["Gap Analysis", "Root Cause Analysis", "AS-IS Mapping", "TO-BE Design", "BRD Development", "Stakeholder Analysis"],
+      tools: [], role: "", methodology: "", dataSource: "Case-study data",
+      caseStudy: { problem: "", objective: "", approach: "", analysis: [], findings: [], recommendations: [], outcome: "", impact: "" },
       links: { document: "", github: "", dashboard: "" }
     },
     {
@@ -277,18 +307,6 @@ window.portfolioData = {
       links: { document: "", github: "", dashboard: "" }
     },
     {
-      id: "healthcare-it-ecosystem",
-      title: "Healthcare IT Ecosystem Analysis",
-      category: "HealthTech",
-      context: "10Alytics Healthcare Business Analysis Program",
-      image: "assets/images/project-04.svg",
-      summary: "HealthTech analysis of how healthcare systems connect — mapping systems, data flows and interoperability across a healthcare IT ecosystem.",
-      skills: ["Systems Analysis", "Interoperability", "Healthcare Technology", "Data Flow Analysis"],
-      tools: [], role: "", methodology: "", dataSource: "",
-      caseStudy: { problem: "", objective: "", approach: "", analysis: [], findings: [], recommendations: [], outcome: "", impact: "" },
-      links: { document: "", github: "", dashboard: "" }
-    },
-    {
       id: "digital-patient-consent",
       title: "Digital Patient Consent & Information Governance Transformation",
       category: "Information Governance",
@@ -296,6 +314,18 @@ window.portfolioData = {
       image: "assets/images/project-05.svg",
       summary: "Information governance case study on digitising patient consent, analysing GDPR and compliance requirements for a digital consent process.",
       skills: ["GDPR", "Compliance", "Digital Transformation", "Requirements Analysis"],
+      tools: [], role: "", methodology: "", dataSource: "",
+      caseStudy: { problem: "", objective: "", approach: "", analysis: [], findings: [], recommendations: [], outcome: "", impact: "" },
+      links: { document: "", github: "", dashboard: "" }
+    },
+    {
+      id: "healthcare-it-ecosystem",
+      title: "Healthcare IT Ecosystem Analysis",
+      category: "HealthTech",
+      context: "10Alytics Healthcare Business Analysis Program",
+      image: "assets/images/project-04.svg",
+      summary: "HealthTech analysis of how healthcare systems connect — mapping systems, data flows and interoperability across a healthcare IT ecosystem.",
+      skills: ["Systems Analysis", "Interoperability", "Healthcare Technology", "Data Flow Analysis"],
       tools: [], role: "", methodology: "", dataSource: "",
       caseStudy: { problem: "", objective: "", approach: "", analysis: [], findings: [], recommendations: [], outcome: "", impact: "" },
       links: { document: "", github: "", dashboard: "" }
