@@ -836,3 +836,30 @@ main, .site-footer { position: relative; }
   .cs-sec .cs-sub { color: #555; }
   a[href]::after { content: none !important; }
 }
+
+/* ---------------------------------------------------------------- SOLUTIONS */
+.solution-list { display: grid; gap: 28px; }
+.solution { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 3.5vw, 44px); padding: clamp(18px, 3vw, 28px); align-items: start; }
+.solution.flip .sol-shot { order: 2; }
+.sol-shot { display: block; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); box-shadow: var(--shadow-md); transition: transform .3s var(--ease); }
+.sol-shot:hover { transform: translateY(-3px); }
+.sol-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border); font-size: .72rem; color: var(--muted); }
+.sol-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); flex-shrink: 0; }
+.sol-bar span { margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sol-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; filter: var(--img-filter); }
+.sol-ctx { margin: 0 0 8px; font-size: .74rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); }
+.solution h3 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); letter-spacing: -0.02em; }
+.sol-tag { margin: 4px 0 0; color: var(--text-2); font-weight: 500; }
+.sol-k { margin: 18px 0 6px; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sol-p { margin: 0; color: var(--text-2); font-size: .95rem; }
+.sol-feats { display: grid; gap: 7px; margin-top: 14px; }
+.sol-feats li { display: flex; gap: 9px; align-items: flex-start; font-size: .92rem; color: var(--text-2); }
+.sol-feats svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 2px; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sol-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.sol-btns .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 900px) {
+  .solution { grid-template-columns: minmax(0, 1fr); }
+  .solution.flip .sol-shot { order: 0; }
+  .sol-shot { position: static; }
+}
+@media (min-width: 901px) { .sol-shot { position: sticky; top: calc(var(--header-h) + 24px); } }

@@ -314,6 +314,53 @@ window.portfolioData = {
     }
   ],
 
+  /* ---------------------------------------------------------------- SOLUTIONS
+     Working products you have built. Each card shows a screenshot, the problem,
+     what it does, and buttons for the live demo and source code.
+     Leave a link "" to hide its button. */
+  solutions: [
+    {
+      name: "AmadursInsight",
+      tagline: "The AI Requirements Analyst",
+      context: "10Alytics Hackathon 2026 · Business Analysis track · Pod Vega",
+      image: "assets/images/solution-amadursinsight.jpg",
+      imageAlt: "AmadursInsight home screen: paste stakeholder notes, get build-ready requirements",
+      problem: "Business analysts lose hours turning messy stakeholder meeting notes into structured requirements documents.",
+      what: "Paste stakeholder notes (and optionally an existing backlog) and get a governed first-draft BRD: business goals, classified requirements, user stories, acceptance criteria, risks, assumptions and open questions — all traceable. A second AI pass acts as a senior BA reviewer and scores build readiness.",
+      features: [
+        "Requirements, user stories and acceptance criteria with traceability",
+        "Conflicts surfaced, never silently resolved — each with who to ask",
+        "Change impact: editing a requirement flags affected stories",
+        "Build Requirements Readiness Score, blockers and suggested rewrites",
+        "Human sign-off: nothing is approved by the AI"
+      ],
+      baSkills: ["Requirements Engineering", "User Stories", "Acceptance Criteria", "Traceability", "Gap Analysis", "Human-in-the-loop AI"],
+      tech: ["Next.js", "TypeScript", "Tailwind CSS", "Anthropic API", "Vercel"],
+      demo: "https://amadursinsight.vercel.app",
+      github: "https://github.com/Adusmichael/amadursinsight"
+    },
+    {
+      name: "REMTA Workforce Resilience Platform",
+      tagline: "Human-first support through workplace change",
+      context: "10Alytics programme · MVP web app",
+      image: "assets/images/solution-remta.jpg",
+      imageAlt: "REMTA Workforce Resilience Platform home screen",
+      problem: "New tools and ways of working arrive fast, and organisations rarely see how change is affecting their people until burnout and resistance show up.",
+      what: "A private space for staff to check in on how change is affecting them, rediscover their purpose and plan their next step — plus an organisational view that shows where support is needed most, with a healthcare sample dataset.",
+      features: [
+        "Emotional check-in, purpose discovery and role impact mapping",
+        "Recovery pathway with progress tracker, and mentor matching",
+        "Stability dashboard: risk, confidence, burnout, six-week forecast and team heatmap",
+        "Industry templates for healthcare, tech, finance, manufacturing and education",
+        "Automation governance check before a new system goes live"
+      ],
+      baSkills: ["Change Management", "Stakeholder Analysis", "Process Design", "KPI Dashboard Design", "Governance"],
+      tech: ["MVP web app", "Netlify", "Privacy by design: data stays in the browser"],
+      demo: "https://remta-workforce-resilience-platform.netlify.app/",
+      github: ""
+    }
+  ],
+
   /* --------------------------------------------------- DOWNLOADABLE ARTEFACTS
      Put each PDF in assets/documents/artefacts/ and write its path in "file".
      While "file" is "", the card shows "Coming soon" instead of a button. */

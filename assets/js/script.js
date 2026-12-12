@@ -155,6 +155,29 @@
       el.innerHTML = (D.projects || []).map(function (p, i) { return projectCard(p, i); }).join("");
     }
 
+    if ((el = $("#solution-list"))) {
+      if (has(D.solutions)) {
+        el.innerHTML = D.solutions.map(function (x, i) {
+          var btns = (has(x.demo) ? '<a class="btn btn-primary btn-sm" href="' + esc(x.demo) + '" target="_blank" rel="noopener">Live demo ↗</a>' : "") +
+            (has(x.github) ? '<a class="btn btn-ghost btn-sm" href="' + esc(x.github) + '" target="_blank" rel="noopener">' + ICON.github + "View code</a>" : "");
+          return '<article class="card solution reveal' + (i % 2 ? " flip" : "") + '">' +
+            '<a class="sol-shot" href="' + esc(x.demo || x.github || "#") + '" target="_blank" rel="noopener" aria-label="Open ' + esc(x.name) + '">' +
+              '<span class="sol-bar" aria-hidden="true"><i></i><i></i><i></i><span>' + esc((x.demo || "").replace(/^https?:\/\//, "").replace(/\/$/, "")) + "</span></span>" +
+              '<img src="' + esc(url(x.image)) + '" alt="' + esc(x.imageAlt || x.name) + '" loading="lazy" width="800" height="500"></a>' +
+            '<div class="sol-body">' +
+              (has(x.context) ? '<p class="sol-ctx">' + esc(x.context) + "</p>" : "") +
+              "<h3>" + esc(x.name) + "</h3>" + (has(x.tagline) ? '<p class="sol-tag">' + esc(x.tagline) + "</p>" : "") +
+              (has(x.problem) ? '<p class="sol-k">Problem</p><p class="sol-p">' + esc(x.problem) + "</p>" : "") +
+              (has(x.what) ? '<p class="sol-k">What it does</p><p class="sol-p">' + esc(x.what) + "</p>" : "") +
+              (has(x.features) ? '<ul class="sol-feats">' + x.features.map(function (f) { return "<li>" + ICON.check + "<span>" + esc(f) + "</span></li>"; }).join("") + "</ul>" : "") +
+              (has(x.baSkills) ? '<p class="sol-k">BA skills applied</p>' + chips(x.baSkills, true) : "") +
+              (has(x.tech) ? '<p class="sol-k">Built with</p>' + chips(x.tech) : "") +
+              (btns ? '<div class="sol-btns">' + btns + "</div>" : "") +
+            "</div></article>";
+        }).join("");
+      } else { var ss = $("#solutions"); if (ss) ss.hidden = true; }
+    }
+
     if ((el = $("#artefacts-grid"))) {
       el.innerHTML = (D.artefacts || []).map(function (a, i) {
         var action = has(a.file)
