@@ -247,7 +247,7 @@ window.portfolioData = {
       title: "Corran Health: Diagnosing Growth That Is Not Turning into Value",
       shortTitle: "Corran Health: Healthcare Performance Analytics",
       category: "Excel Analytics · Business Intelligence",
-      context: "10Alytics Excel Capstone — completed & submitted",
+      context: "10Alytics Excel Capstone · 2026",
       image: "assets/images/dashboard-1.jpg?v=2",
       summary: "Analysed 56,497 virtual healthcare consultations across eight markets to find out why 74% growth wasn't turning into value — testing three leadership explanations with Excel dashboards and turning the evidence into four recommendations.",
       skills: ["Microsoft Excel", "Power Query", "PivotTables", "Dashboard Development", "KPI Analysis", "Data Cleaning"],
