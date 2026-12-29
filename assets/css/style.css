@@ -998,4 +998,4 @@ a.sd:hover .sd-go { color: var(--accent); }
 .del-dl { border-color: var(--accent); background: var(--accent-soft); }
 .del-dl small { color: var(--accent); font-weight: 600; }
 /* real screenshots as covers: keep the top-left (title and KPI strip) in view */
-.cs-banner img[src$=".jpg"], .project-thumb img[src$=".jpg"] { object-position: left top; }
+.cs-banner img[src*=".jpg"], .project-thumb img[src*=".jpg"] { object-position: left top; }

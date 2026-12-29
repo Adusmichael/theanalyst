@@ -248,7 +248,7 @@ window.portfolioData = {
       shortTitle: "Corran Health: Healthcare Performance Analytics",
       category: "Excel Analytics · Business Intelligence",
       context: "10Alytics Excel Capstone — completed & submitted",
-      image: "assets/images/dashboard-1.jpg",
+      image: "assets/images/dashboard-1.jpg?v=2",
       summary: "Analysed 56,497 virtual healthcare consultations across eight markets to find out why 74% growth wasn't turning into value — testing three leadership explanations with Excel dashboards and turning the evidence into four recommendations.",
       skills: ["Microsoft Excel", "Power Query", "PivotTables", "Dashboard Development", "KPI Analysis", "Data Cleaning"],
       tools: ["Excel", "Power Query", "PivotTables", "PivotCharts"], role: "Analyst (individual capstone)", methodology: "Hypothesis-led analysis", dataSource: "58,317 consultation records (case-study data)",

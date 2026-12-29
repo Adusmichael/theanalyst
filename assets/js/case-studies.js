@@ -81,8 +81,8 @@ window.caseStudies = {
       { name: "Evidence-Based Recommendations", how: "A verdict per hypothesis, four recommendations with targets, and stated limitations." }
     ],
     dashboards: [
-      { t: "Executive Performance & Revenue", image: "assets/images/dashboard-1.jpg", kpis: ["Total consultations", "Total net revenue", "Average waiting time", "Average patient rating"], visuals: ["Q1 Monthly consultations, 2025 vs 2024", "Q2 Net revenue per consultation by market", "Q3 Discount and refund rate by market", "Q4 Consultations by plan type"] },
-      { t: "Patient Experience & Technical Reliability", image: "assets/images/dashboard-2.jpg", kpis: ["Total consultations", "Total net revenue", "Average waiting time", "Average patient rating"], visuals: ["Q5 Average wait by hour of day", "Q6 Abandonment rate by wait band", "Q7 Technical issue rate by platform", "Q8 Average rating by technical issue"] }
+      { t: "Growth & Revenue", image: "assets/images/dashboard-1.jpg?v=2", kpis: ["Total consultations", "Total net revenue", "Average waiting time", "Average patient rating"], visuals: ["Q1 Monthly consultations, 2025 vs 2024", "Q2 Net revenue per consultation by market", "Q3 Discount and refund rate by market", "Q4 Consultations by plan type"] },
+      { t: "Experience & Reliability", image: "assets/images/dashboard-2.jpg", kpis: ["Total consultations", "Total net revenue", "Average waiting time", "Average patient rating"], visuals: ["Q5 Average wait by hour of day", "Q6 Abandonment rate by wait band", "Q7 Technical issue rate by platform", "Q8 Average rating by technical issue"] }
     ],
     dashboardsNote: "Both dashboards filter by market and platform using Excel slicers. Select a screenshot to view it full size.",
     findings: [
@@ -129,8 +129,8 @@ window.caseStudies = {
     ],
     deliverables: [
       { t: "Completed Excel capstone workbook", file: "assets/documents/Corran-Health-Excel-Capstone-Michael-Solomon.xlsx", kind: "Excel workbook · 16 MB", download: true },
-      { t: "Executive performance dashboard", file: "assets/images/dashboard-1.jpg", kind: "Image" },
-      { t: "Patient experience dashboard", file: "assets/images/dashboard-2.jpg", kind: "Image" },
+      { t: "Dashboard 1 — Growth & Revenue", file: "assets/images/dashboard-1.jpg?v=2", kind: "Image" },
+      { t: "Dashboard 2 — Experience & Reliability", file: "assets/images/dashboard-2.jpg", kind: "Image" },
       { t: "Cleaning log & calculated fields", anchor: "pipeline" },
       { t: "Findings & recommendations", anchor: "findings" },
       { t: "KPI targets", anchor: "kpis" }
