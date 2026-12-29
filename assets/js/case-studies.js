@@ -78,13 +78,13 @@ window.caseStudies = {
       { name: "Evidence-Based Recommendations", how: "Tested each hypothesis and turned findings into prioritised actions." }
     ],
     dashboards: [
-      { t: "Executive Performance & Revenue", image: "", kpis: ["Total consultations", "Total net revenue", "Average waiting time", "Average patient rating"], visuals: ["Monthly consultation growth", "Net revenue per consultation by market", "Discount and refund rates", "Consultations by plan type"] },
-      { t: "Patient Experience & Technical Reliability", image: "", kpis: [], visuals: ["Average waiting time by hour", "Queue abandonment by wait band", "Technical issue rate by platform", "Patient ratings by technical issue type"] }
+      { t: "Executive Performance & Revenue", image: "assets/images/dashboard-1.jpg", kpis: ["Total consultations", "Total net revenue", "Average waiting time", "Average patient rating"], visuals: ["Monthly consultation growth", "Net revenue per consultation by market", "Discount and refund rates", "Consultations by plan type"] },
+      { t: "Patient Experience & Technical Reliability", image: "assets/images/dashboard-2.jpg", kpis: ["Total consultations", "Total net revenue", "Average waiting time", "Average patient rating"], visuals: ["Average waiting time by hour", "Queue abandonment by wait band", "Technical issue rate by platform", "Patient ratings by technical issue type"] }
     ],
-    dashboardsNote: "Both dashboards filter by market and platform.",
+    dashboardsNote: "Both dashboards filter by market and platform using Excel slicers. Select a screenshot to view it full size.",
     findings: [
-      { t: "Growth outpaced value", stat: "+74% volume · $24.32 → $21.97", p: "Consultations rose sharply while net revenue per consultation fell — associated mainly with a change in geographic mix, not a jump in discounting." },
-      { t: "Waits drove abandonment", stat: "5.5 → 7.2 min · 9.9% → 12.7%", p: "Longer wait bands showed higher abandonment. More clinician availability at peak times could reduce it." },
+      { t: "Growth outpaced value", stat: "+74% volume · $24.32 → $21.97", p: "Consultations rose sharply while net revenue per consultation fell — associated mainly with a change in geographic mix. India and Brazil earn far less per consultation than the other markets." },
+      { t: "Waits drove abandonment", stat: "5.5 → 7.2 min · 9.9% → 12.7%", p: "Waits peak around 09:00 and 19:00, and abandonment climbs steeply with wait time — from about 3% at 0–2 minutes to nearly 60% beyond 26 minutes. More clinicians at peak hours could reduce it." },
       { t: "Reliability hurt experience", stat: "5.9% → 8.4% issue rate", p: "Technical issues rose overall, with Android the highest of the three platforms." },
       { t: "Discounts weren't the problem", stat: "Stable discount rate", p: "Broad discount cuts would not fix falling revenue per consultation. Review revenue by market and plan first." }
     ],
@@ -116,8 +116,8 @@ window.caseStudies = {
       { t: "Data quality audit & cleaning log", anchor: "pipeline" },
       { t: "Calculated fields", anchor: "pipeline" },
       { t: "Eight analytical PivotTable views", anchor: "approach" },
-      { t: "Executive performance dashboard", anchor: "dashboards" },
-      { t: "Patient experience dashboard", anchor: "dashboards" },
+      { t: "Executive performance dashboard", file: "assets/images/dashboard-1.jpg", kind: "Image" },
+      { t: "Patient experience dashboard", file: "assets/images/dashboard-2.jpg", kind: "Image" },
       { t: "Findings & management recommendations", anchor: "recommendations" }
     ],
     skillGroups: [

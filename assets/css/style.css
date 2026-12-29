@@ -984,3 +984,12 @@ a.sd:hover .sd-go { color: var(--accent); }
 @media print { .trend, .hyp, .dash, .rec-grid > li, .funnel { break-inside: avoid; page-break-inside: avoid; } }
 .find-grid-rich { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .trend-row { grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); }
+/* dashboards with real screenshots: full-width, image then details */
+.dash-grid.dash-stack { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.dash.has-img .dash-shot { aspect-ratio: auto; }
+.dash.has-img .dash-shot a { display: block; position: relative; }
+.dash.has-img .dash-shot img { height: auto; aspect-ratio: auto; object-fit: contain; display: block; }
+.dash-zoom { position: absolute; right: 10px; bottom: 10px; padding: 5px 10px; border-radius: 999px; background: rgba(11,37,69,.85); color: #fff; font-size: .74rem; font-weight: 600; opacity: 0; transition: opacity .2s; }
+.dash-shot a:hover .dash-zoom, .dash-shot a:focus-visible .dash-zoom { opacity: 1; }
+@media (hover: none) { .dash-zoom { opacity: 1; } }
+.dash-stack .dash.has-img .dash-b .cs-bullets { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }

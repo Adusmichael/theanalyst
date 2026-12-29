@@ -583,8 +583,8 @@
           P.fields.map(function (f) { return '<tr><td><b class="mono-f">' + esc(f.f) + "</b></td><td>" + esc(f.p) + "</td></tr>"; }).join("") + "</tbody></table></div>" : ""));
     }
     if (has(C.dashboards)) add("dashboards", "gauge", "Dashboards",
-      '<div class="dash-grid">' + C.dashboards.map(function (db, i) {
-        return '<div class="dash"><div class="dash-shot">' + (has(db.image) ? '<img src="' + esc(url(db.image)) + '" alt="' + esc(db.t) + ' dashboard" loading="lazy">' :
+      '<div class="dash-grid' + (C.dashboards.some(function (d) { return has(d.image); }) ? " dash-stack" : "") + '">' + C.dashboards.map(function (db, i) {
+        return '<div class="dash' + (has(db.image) ? " has-img" : "") + '"><div class="dash-shot">' + (has(db.image) ? '<a href="' + esc(url(db.image)) + '" target="_blank" rel="noopener" aria-label="Open ' + esc(db.t) + ' dashboard full size"><img src="' + esc(url(db.image)) + '" alt="' + esc(db.t) + ' dashboard in Excel" loading="lazy"><span class="dash-zoom">View full size ↗</span></a>' :
           '<div class="dash-ph" aria-hidden="true"><span class="dph-k"></span><span class="dph-k"></span><span class="dph-k"></span><span class="dph-k"></span><span class="dph-c"></span><span class="dph-c"></span></div><span class="dash-soon">Dashboard screenshot coming soon</span>') + "</div>" +
           '<div class="dash-b"><span class="dash-n">Dashboard ' + (i + 1) + "</span><h3>" + esc(db.t) + "</h3>" +
           (has(db.kpis) ? '<p class="sol-k">KPI cards</p>' + chips(db.kpis, true) : "") +
@@ -662,7 +662,7 @@
 
     if (has(C.deliverables)) add("deliverables", "box", "Business analysis deliverables",
       '<div class="del-grid">' + C.deliverables.map(function (d) {
-        if (has(d.file)) return '<a class="del" href="' + esc(url(d.file)) + '" target="_blank" rel="noopener">' + ci("file") + "<span><b>" + esc(d.t) + '</b><small>PDF · open ↗</small></span></a>';
+        if (has(d.file)) return '<a class="del" href="' + esc(url(d.file)) + '" target="_blank" rel="noopener">' + ci("file") + "<span><b>" + esc(d.t) + "</b><small>" + esc(d.kind || "PDF") + ' · open ↗</small></span></a>';
         if (!has(d.anchor)) return '<div class="del del-soon">' + ci("file") + "<span><b>" + esc(d.t) + "</b><small>Download coming soon</small></span></div>";
         return '<a class="del" href="#' + esc(d.anchor) + '">' + ci("file") + "<span><b>" + esc(d.t) + '</b><small>On this page ↓</small></span></a>';
       }).join("") + "</div>");
