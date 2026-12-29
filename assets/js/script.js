@@ -537,7 +537,16 @@
     if (has(C.problem)) add("problem", "alert", "Business problem",
       '<p class="cs-text">' + esc(C.problem) + "</p>" +
       (has(C.problemStats) ? '<div class="stat-row">' + C.problemStats.map(function (s) {
-        return '<div class="stat stat-red"><b>' + esc(s.v) + "</b><span>" + esc(s.k) + "</span></div>"; }).join("") + '</div><p class="cs-note">Case-study baseline data.</p>' : ""));
+        return '<div class="stat stat-red"><b>' + esc(s.v) + "</b><span>" + esc(s.k) + "</span></div>"; }).join("") + '</div><p class="cs-note">Case-study baseline data.</p>' : "") +
+      (has(C.trend) ? '<div class="trend-row">' + C.trend.map(function (t) {
+        return '<div class="trend ' + (t.good ? "t-good" : "t-bad") + '"><span class="tr-m">' + esc(t.m) + '</span><div class="tr-v"><span>' + esc(t.a) + '</span><span class="tr-arr">→</span><b>' + esc(t.b) + '</b></div><span class="tr-l">' + esc(t.label) + "</span></div>";
+      }).join("") + "</div>" + (has(C.trendNote) ? '<p class="cs-note">' + esc(C.trendNote) + "</p>" : "") : ""));
+
+    if (has(C.hypotheses)) add("hypotheses", "search", "Competing explanations tested",
+      '<p class="cs-text">Leadership disagreed on the cause. Each explanation was treated as a hypothesis and tested against the data.</p><div class="hyp-grid">' +
+      C.hypotheses.map(function (h) {
+        return '<div class="hyp hyp-' + esc(h.tone) + '"><span class="hyp-team">' + esc(h.team) + '</span><p class="hyp-claim">\u201C' + esc(h.claim) + '\u201D</p><span class="hyp-v">' + ci(h.tone === "yes" ? "check" : "x", "ci-s") + esc(h.verdict) + '</span><p class="hyp-e">' + esc(h.evidence) + "</p></div>";
+      }).join("") + "</div>");
 
     if (has(C.objectives)) add("objectives", "target", "Project objectives",
       '<ol class="obj-grid">' + C.objectives.map(function (o, i) { return '<li><span class="obj-n">O' + (i + 1) + "</span><span>" + esc(o) + "</span></li>"; }).join("") + "</ol>");
@@ -562,6 +571,26 @@
     if (has(C.timeline)) add("timeline", "calendar", "BA activity timeline",
       '<ol class="bat">' + C.timeline.map(function (t, i) { return '<li><span class="bat-n">' + (i + 1) + '</span><div><b>' + esc(t.t) + "</b><span>" + esc(t.d) + "</span></div></li>"; }).join("") + "</ol>");
 
+    if (has(C.dataset) || C.pipeline) {
+      var P = C.pipeline || {};
+      add("pipeline", "server", "Dataset & data preparation",
+        (has(C.dataset) ? '<dl class="ds-grid">' + C.dataset.map(function (d) { return "<div><dt>" + esc(d.k) + "</dt><dd>" + esc(d.v) + "</dd></div>"; }).join("") + "</dl>" : "") +
+        (has(P.from) ? '<div class="funnel"><div class="fu-a"><b>' + esc(P.from) + '</b><span>original records</span></div><div class="fu-mid"><span>Data quality audit · cleaning · validation</span></div><div class="fu-b"><b>' + esc(P.to) + "</b><span>clean consultations</span></div></div>" : "") +
+        ((has(P.issues) || has(P.actions)) ? '<div class="pipe-cols">' +
+          (has(P.issues) ? '<div><h3 class="cs-h3">' + ci("alert", "ci-s") + "Quality problems found</h3>" + bullets(P.issues, "x", "b-red") + "</div>" : "") +
+          (has(P.actions) ? '<div><h3 class="cs-h3">' + ci("check", "ci-s") + "Cleaning actions</h3>" + bullets(P.actions, "check", "b-teal") + "</div>" : "") + "</div>" : "") +
+        (has(P.fields) ? '<h3 class="cs-h3">' + ci("list", "ci-s") + 'Calculated fields</h3><div class="tbl-wrap"><table class="cs-table"><thead><tr><th style="width:200px">Field</th><th>Business purpose</th></tr></thead><tbody>' +
+          P.fields.map(function (f) { return '<tr><td><b class="mono-f">' + esc(f.f) + "</b></td><td>" + esc(f.p) + "</td></tr>"; }).join("") + "</tbody></table></div>" : ""));
+    }
+    if (has(C.dashboards)) add("dashboards", "gauge", "Dashboards",
+      '<div class="dash-grid">' + C.dashboards.map(function (db, i) {
+        return '<div class="dash"><div class="dash-shot">' + (has(db.image) ? '<img src="' + esc(url(db.image)) + '" alt="' + esc(db.t) + ' dashboard" loading="lazy">' :
+          '<div class="dash-ph" aria-hidden="true"><span class="dph-k"></span><span class="dph-k"></span><span class="dph-k"></span><span class="dph-k"></span><span class="dph-c"></span><span class="dph-c"></span></div><span class="dash-soon">Dashboard screenshot coming soon</span>') + "</div>" +
+          '<div class="dash-b"><span class="dash-n">Dashboard ' + (i + 1) + "</span><h3>" + esc(db.t) + "</h3>" +
+          (has(db.kpis) ? '<p class="sol-k">KPI cards</p>' + chips(db.kpis, true) : "") +
+          (has(db.visuals) ? '<p class="sol-k">Visuals</p>' + bullets(db.visuals, "trend", "b-teal") : "") + "</div></div>";
+      }).join("") + "</div>" + (has(C.dashboardsNote) ? '<p class="cs-note">' + esc(C.dashboardsNote) + "</p>" : ""));
+
     if (has(C.gaps)) {
       var hasGapCol = C.gaps.some(function (g) { return has(g.gap); });
       add("gaps", "gap", "Gap analysis",
@@ -576,7 +605,10 @@
       }).join("") + '</div><div class="fb-spine"><span class="fb-line"></span><span class="fb-effect">' + ci("alert", "ci-s") + esc(C.fishboneEffect || "Problem") + "</span></div></div>");
 
     if (has(C.findings)) add("findings", "bulb", "Key findings",
-      '<div class="find-grid">' + C.findings.map(function (f, i) { return '<div class="find"><span class="find-n">' + pad(i + 1) + "</span><p>" + esc(f) + "</p></div>"; }).join("") + "</div>");
+      '<div class="find-grid' + (typeof C.findings[0] === "string" ? "" : " find-grid-rich") + '">' + C.findings.map(function (f, i) {
+        if (typeof f === "string") return '<div class="find"><span class="find-n">' + pad(i + 1) + "</span><p>" + esc(f) + "</p></div>";
+        return '<div class="find find-rich"><span class="find-n">Finding ' + (i + 1) + "</span><b>" + esc(f.t) + '</b><span class="find-stat">' + esc(f.stat) + '</span><p class="find-p">' + esc(f.p) + "</p></div>";
+      }).join("") + "</div>");
 
     if (C.tobe && has(C.tobe.steps)) add("tobe", "spark", "Future state design (TO-BE)",
       '<p class="cs-text">' + esc(C.tobe.intro) + "</p>" +
@@ -603,10 +635,15 @@
         return '<li><span class="sp-n">' + esc(sp.n) + "</span><b>" + esc(sp.t) + '</b><ul>' + sp.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul></li>";
       }).join("") + "</ol>");
 
-    if (has(C.recommendations)) add("recommendations", "check", "Recommendations", bullets(C.recommendations, "check", "b-teal cs-recs"));
+    if (has(C.recommendations)) add("recommendations", "check", "Recommendations",
+      typeof C.recommendations[0] === "string" ? bullets(C.recommendations, "check", "b-teal cs-recs") :
+      '<ol class="rec-grid">' + C.recommendations.map(function (r, i) {
+        return '<li><span class="rec-n">R' + (i + 1) + "</span><b>" + esc(r.t) + "</b><p>" + esc(r.d) + "</p>" + (has(r.b) ? '<p class="rec-b">' + ci("trend", "ci-s") + "<span><strong>Expected benefit:</strong> " + esc(r.b) + "</span></p>" : "") + "</li>";
+      }).join("") + "</ol>");
 
-    if (has(C.outcomes)) add("outcomes", "trend", "Expected outcomes",
-      '<div class="out-grid">' + C.outcomes.map(function (o) { return '<div class="out">' + ci(o.i || "check") + "<b>" + esc(o.t) + "</b></div>"; }).join("") + "</div>");
+    if (has(C.outcomes)) add("outcomes", "trend", C.outcomesTitle || "Expected outcomes",
+      '<div class="out-grid">' + C.outcomes.map(function (o) { return '<div class="out">' + ci(o.i || "check") + "<b>" + esc(o.t) + "</b></div>"; }).join("") + "</div>" +
+      (has(C.caveat) ? '<p class="cs-caveat">' + ci("alert", "ci-s") + "<span>" + esc(C.caveat) + "</span></p>" : ""));
 
     if (has(C.risks)) add("risks", "shield", "Risks & mitigation",
       '<div class="tbl-wrap"><table class="cs-table"><thead><tr><th>Risk</th><th style="width:96px">Rating</th><th>Mitigation</th></tr></thead><tbody>' +
@@ -626,7 +663,8 @@
     if (has(C.deliverables)) add("deliverables", "box", "Business analysis deliverables",
       '<div class="del-grid">' + C.deliverables.map(function (d) {
         if (has(d.file)) return '<a class="del" href="' + esc(url(d.file)) + '" target="_blank" rel="noopener">' + ci("file") + "<span><b>" + esc(d.t) + '</b><small>PDF · open ↗</small></span></a>';
-        return '<a class="del" href="#' + esc(d.anchor || "") + '">' + ci("file") + "<span><b>" + esc(d.t) + '</b><small>On this page ↓</small></span></a>';
+        if (!has(d.anchor)) return '<div class="del del-soon">' + ci("file") + "<span><b>" + esc(d.t) + "</b><small>Download coming soon</small></span></div>";
+        return '<a class="del" href="#' + esc(d.anchor) + '">' + ci("file") + "<span><b>" + esc(d.t) + '</b><small>On this page ↓</small></span></a>';
       }).join("") + "</div>");
 
     var groups = has(C.skillGroups) ? C.skillGroups : [{ g: "Skills", items: p.skills || [] }];
@@ -642,7 +680,9 @@
       ["shield", "Risks assessed", (C.risks || []).length || "—"],
       ["gauge", "KPIs", (C.kpis || []).length || "—"],
       ["calendar", "BA activities", (C.timeline || []).length ? (C.timeline || []).length + " stages" : "—"]
-    ].map(function (o) { return '<div class="ov">' + ci(o[0], "ci-s") + "<span>" + o[1] + "</span><b>" + esc(String(o[2])) + "</b></div>"; }).join("");
+    ];
+    if (has(C.overview)) ov = C.overview.map(function (o) { return [o.i, o.k, o.v]; });
+    ov = ov.map(function (o) { return '<div class="ov">' + ci(o[0], "ci-s") + "<span>" + esc(o[1]) + "</span><b>" + esc(String(o[2])) + "</b></div>"; }).join("");
 
     var prev = list[(idx - 1 + list.length) % list.length], next = list[(idx + 1) % list.length];
     var docLink = (C.deliverables || []).filter(function (d) { return d.file; })[0];

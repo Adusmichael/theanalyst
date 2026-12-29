@@ -39,7 +39,7 @@ window.portfolioData = {
   /* Small stats shown in the hero */
   heroStats: [
     { value: "3+", label: "Years of experience" },
-    { value: "8", label: "Portfolio projects" },
+    { value: "9", label: "Portfolio projects" },
     { value: "NHS", label: "Healthcare background" }
   ],
 
@@ -60,7 +60,7 @@ window.portfolioData = {
   highlights: [
     "Healthcare Professional",
     "HealthTech Business Analyst",
-    "8 Portfolio Projects",
+    "9 Portfolio Projects",
     "Digital Transformation Enthusiast",
     "Information Governance Experience",
     "10Alytics Healthcare Business Analysis Program"
@@ -90,7 +90,7 @@ window.portfolioData = {
     },
     {
       category: "Data & Analytics",
-      skills: ["Microsoft Excel", "Data Analysis", "KPI Analysis", "Reporting", "Dashboard Requirements", "Data Interpretation", "Business Insights", "Process Metrics", "Data Validation"]
+      skills: ["Microsoft Excel", "Power Query", "PivotTables & PivotCharts", "Excel Dashboards", "Data Cleaning", "Data Analysis", "KPI Analysis", "Reporting", "Dashboard Requirements", "Data Interpretation", "Business Insights", "Process Metrics", "Data Validation"]
     },
     {
       category: "Tools",
@@ -193,6 +193,7 @@ window.portfolioData = {
       highlightsTitle: "Portfolio deliverables",
       highlights: [
         "Telemedicine Platform Implementation (Capstone)",
+        "Corran Health Healthcare Performance Analytics (Excel Capstone)",
         "Northlake Specimen Tracking Project",
         "MedBridge Pharmacy Drug Delivery Process Improvement",
         "OPD Registration Digital Transformation",
@@ -237,6 +238,20 @@ window.portfolioData = {
       summary: "End-to-end business analysis for a clinic facing 5-day appointment waits and a 25% no-show rate — from stakeholder analysis and business case to requirements, user stories and a three-sprint Agile delivery plan for a secure telemedicine platform.",
       skills: ["Requirements Engineering", "Agile Delivery", "User Stories", "Acceptance Criteria", "Stakeholder Management", "Process Mapping", "Product Backlog"],
       tools: [], role: "", methodology: "Agile (Scrum)", dataSource: "Case-study data",
+      caseStudy: { problem: "", objective: "", approach: "", analysis: [], findings: [], recommendations: [], outcome: "", impact: "" },
+      links: { document: "", github: "", dashboard: "" }
+    },
+    {
+      id: "corran-health-analytics",
+      featured: true,
+      title: "Corran Health: Diagnosing Growth That Is Not Turning into Value",
+      shortTitle: "Corran Health: Healthcare Performance Analytics",
+      category: "Excel Analytics · Business Intelligence",
+      context: "10Alytics Excel Capstone — completed & submitted",
+      image: "assets/images/project-09.svg",
+      summary: "Analysed 56,497 virtual healthcare consultations across eight markets to find out why 74% growth wasn't turning into value — testing three leadership explanations with Excel dashboards and turning the evidence into four recommendations.",
+      skills: ["Microsoft Excel", "Power Query", "PivotTables", "Dashboard Development", "KPI Analysis", "Data Cleaning"],
+      tools: ["Excel", "Power Query", "PivotTables", "PivotCharts"], role: "Analyst (individual capstone)", methodology: "Hypothesis-led analysis", dataSource: "58,317 consultation records (case-study data)",
       caseStudy: { problem: "", objective: "", approach: "", analysis: [], findings: [], recommendations: [], outcome: "", impact: "" },
       links: { document: "", github: "", dashboard: "" }
     },
