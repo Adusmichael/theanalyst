@@ -17,7 +17,7 @@ window.caseStudies = {
   /* ===================================================================== CORRAN HEALTH (Excel capstone) */
   "corran-health-analytics": {
     summary: "Corran Health, a virtual healthcare platform operating across eight markets, grew consultation volume by 74% between 2024 and 2025 and total net revenue by 57% — but net revenue per consultation fell 9.7%, waits got longer, more patients abandoned the queue and ratings slipped. Finance, Operations and Product each blamed a different cause. I cleaned 58,317 consultation records in Excel, built calculated columns, eight PivotTables and two interactive dashboards, and tested each explanation. The answer: all three contribute, but the revenue fall is mainly market mix, and Android reliability and peak-hour queues are the operational problems to fix first.",
-    problem: "Consultations nearly doubled, but value per consultation was not keeping up: net revenue per consultation was falling, ratings were slipping and queue abandonment was rising. Leadership needed evidence on which explanation was right before deciding where to invest.",
+    problem: "Consultations nearly doubled while Corran launched in three new markets (Australia, October 2024; UAE, March 2025; Brazil, April 2025), but value per consultation was not keeping up. Ahead of a board meeting, the VP Strategy asked for evidence: the Chief Product Officer blamed app reliability, the Chief Financial Officer blamed discounts and refunds, and the Chief Operating Officer blamed long waits — and nobody wanted to fund the wrong fix.",
     trend: [
       { m: "Consultations", a: "20,615", b: "35,882", label: "+74%", good: true },
       { m: "Total net revenue", a: "$501k", b: "$788k", label: "+57%", good: true },
@@ -29,9 +29,9 @@ window.caseStudies = {
     ],
     trendNote: "2024 vs 2025, from the cleaned dataset (case-study data).",
     hypotheses: [
-      { team: "Finance", claim: "Discounts and refunds are reducing profitability.", verdict: "Mostly not the cause", tone: "no", evidence: "The discount rate was almost flat (17.3% → 17.6% of list price) and refunds are only ~2.4% of amount charged. The real story is market mix: the US ($31.52 per consultation) fell from 44% to 32% of volume while India ($3.70) rose from 15% to 19% and Brazil ($6.00) launched. Within established markets, value per consultation was flat to slightly up." },
-      { team: "Operations", claim: "Longer waiting times are driving patient abandonment.", verdict: "Right — a peak-hour capacity problem", tone: "yes", evidence: "Abandonment rises from 2.7% at 0–2 minutes to 58.8% at 26+ minutes. Waits peak at 19:00 (12.6 min, 21.1% abandonment) and 09:00 (9.8 min). India (9.4 min) and Brazil (9.0 min) have the worst queues." },
-      { team: "Product", claim: "Technical reliability issues are hurting patient experience.", verdict: "Right — specifically Android", tone: "yes", evidence: "Android's issue rate is 11.7% vs Web 5.2% and iOS 3.4%, and it worsened in 2025 (8.5% → 13.4%) while iOS and Web stayed flat. Worst in Brazil (17.5%) and India (15.5%)." }
+      { team: "Chief Financial Officer", claim: "Discounts and refunds are reducing profitability.", verdict: "Mostly not the cause", tone: "no", evidence: "The discount rate was almost flat (17.3% → 17.6% of list price) and refunds are only ~2.4% of amount charged. The real story is market mix: the US ($31.52 per consultation) fell from 44% to 32% of volume while India ($3.70) rose from 15% to 19% and Brazil ($6.00) launched. Within established markets, value per consultation was flat to slightly up." },
+      { team: "Chief Operating Officer", claim: "Longer waiting times are driving patient abandonment.", verdict: "Right — a peak-hour capacity problem", tone: "yes", evidence: "Abandonment rises from 2.7% at 0–2 minutes to 58.8% at 26+ minutes. Waits peak at 19:00 (12.6 min, 21.1% abandonment) and 09:00 (9.8 min). India (9.4 min) and Brazil (9.0 min) have the worst queues." },
+      { team: "Chief Product Officer", claim: "Technical reliability issues are hurting patient experience.", verdict: "Right — specifically Android", tone: "yes", evidence: "Android's issue rate is 11.7% vs Web 5.2% and iOS 3.4%, and it worsened in 2025 (8.5% → 13.4%) while iOS and Web stayed flat. Worst in Brazil (17.5%) and India (15.5%)." }
     ],
     objectives: [
       "Investigate revenue leakage: discounts, refunds or market mix?",
@@ -42,14 +42,15 @@ window.caseStudies = {
       "Recommend evidence-based actions with measurable targets."
     ],
     stakeholders: [
-      { name: "Executive Leadership", interest: "Where to invest to turn growth into value", power: "High", int: "High", q: "mc" },
-      { name: "Finance", interest: "Revenue per consultation; discounts and refunds", power: "High", int: "High", q: "mc" },
-      { name: "Operations", interest: "Waiting times, clinician capacity, abandonment", power: "High", int: "High", q: "mc" },
-      { name: "Product & Engineering", interest: "Platform reliability across Android, iOS and Web", power: "High", int: "Medium", q: "ks" },
+      { name: "VP Strategy (sponsor)", interest: "Evidence for the board on where to invest", power: "High", int: "High", q: "mc" },
+      { name: "Chief Financial Officer", interest: "Revenue per consultation; discounts and refunds", power: "High", int: "High", q: "mc" },
+      { name: "Chief Operating Officer", interest: "Waiting times, clinician capacity, abandonment", power: "High", int: "High", q: "mc" },
+      { name: "Chief Product Officer", interest: "App reliability across Android, iOS and Web", power: "High", int: "High", q: "mc" },
+      { name: "Clinicians (~600, 6 specialties)", interest: "Manageable queues at peak hours", power: "Medium", int: "Medium", q: "ki" },
       { name: "Patients", interest: "Short waits and reliable consultations", power: "Low", int: "High", q: "ki" }
     ],
     dataset: [
-      { k: "Organisation", v: "Corran Health (virtual healthcare / HealthTech)" },
+      { k: "Organisation", v: "Corran Health — London-founded virtual care platform (video, audio and chat)" },
       { k: "Reporting period", v: "January 2024 – December 2025" },
       { k: "Source", v: "58,317 consultation requests × 23 columns (uncleaned regional exports)" },
       { k: "Cleaned records", v: "56,497 consultations" },
@@ -74,7 +75,7 @@ window.caseStudies = {
     approach: [
       { name: "Problem Analysis", how: "Framed three competing leadership explanations as testable hypotheses." },
       { name: "Data Quality Audit", how: "Profiled 58,317 records for duplicates, inconsistencies and invalid values." },
-      { name: "Data Cleaning", how: "Nine documented steps against a data dictionary, down to 56,497 valid consultations." },
+      { name: "Data Cleaning (Power Query & Excel)", how: "Nine documented steps against a data dictionary, down to 56,497 valid consultations." },
       { name: "Data Transformation", how: "Seven live-formula calculated columns plus a pivot calculated field." },
       { name: "PivotTable Analysis", how: "Eight PivotTables (Q1–Q8) answering one business question each." },
       { name: "Dashboard Development", how: "Two interactive dashboards driven by Market and Platform slicers." },
