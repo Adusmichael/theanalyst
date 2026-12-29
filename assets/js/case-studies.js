@@ -129,7 +129,7 @@ window.caseStudies = {
       { i: "check", k: "Recommendations", v: "4" }
     ],
     deliverables: [
-      { t: "Completed Excel capstone workbook", file: "assets/documents/Corran-Health-Excel-Capstone-Michael-Solomon.xlsx", kind: "Excel workbook · 16 MB", download: true },
+      { t: "Completed Excel capstone workbook", file: "assets/documents/Corran-Health-Excel-Capstone-Michael-Solomon.xlsx?v=2", kind: "Excel workbook · 16 MB", download: true },
       { t: "Dashboard 1 — Growth & Revenue", file: "assets/images/dashboard-1.jpg?v=2", kind: "Image" },
       { t: "Dashboard 2 — Experience & Reliability", file: "assets/images/dashboard-2.jpg", kind: "Image" },
       { t: "Cleaning log & calculated fields", anchor: "pipeline" },
