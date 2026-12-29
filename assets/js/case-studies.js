@@ -16,28 +16,30 @@ window.caseStudies = {
 
   /* ===================================================================== CORRAN HEALTH (Excel capstone) */
   "corran-health-analytics": {
-    summary: "Corran Health, a virtual healthcare platform operating across eight markets, grew consultation volume by roughly 74% between 2024 and 2025 — but net revenue per consultation fell, waits got longer, more patients abandoned the queue and satisfaction declined. Leadership had three competing explanations. I cleaned 58,317 consultation records in Excel and Power Query, built calculated fields, PivotTables and two interactive dashboards, tested each explanation against the data and made four evidence-based recommendations.",
-    problem: "Consultation demand increased considerably, but Corran Health was struggling to turn that growth into business value. Finance, Operations and Product each blamed a different cause, and leadership needed reliable evidence to decide which issues deserved investment first.",
+    summary: "Corran Health, a virtual healthcare platform operating across eight markets, grew consultation volume by 74% between 2024 and 2025 and total net revenue by 57% — but net revenue per consultation fell 9.7%, waits got longer, more patients abandoned the queue and ratings slipped. Finance, Operations and Product each blamed a different cause. I cleaned 58,317 consultation records in Excel, built calculated columns, eight PivotTables and two interactive dashboards, and tested each explanation. The answer: all three contribute, but the revenue fall is mainly market mix, and Android reliability and peak-hour queues are the operational problems to fix first.",
+    problem: "Consultations nearly doubled, but value per consultation was not keeping up: net revenue per consultation was falling, ratings were slipping and queue abandonment was rising. Leadership needed evidence on which explanation was right before deciding where to invest.",
     trend: [
       { m: "Consultations", a: "20,615", b: "35,882", label: "+74%", good: true },
-      { m: "Net revenue per consultation", a: "$24.32", b: "$21.97", label: "Down", good: false },
+      { m: "Total net revenue", a: "$501k", b: "$788k", label: "+57%", good: true },
+      { m: "Net revenue per consultation", a: "$24.32", b: "$21.97", label: "−9.7%", good: false },
       { m: "Average wait", a: "5.5 min", b: "7.2 min", label: "Up", good: false },
       { m: "Queue abandonment", a: "9.9%", b: "12.7%", label: "Up", good: false },
-      { m: "Technical issue rate", a: "5.9%", b: "8.4%", label: "Up", good: false }
+      { m: "Technical issue rate", a: "5.9%", b: "8.4%", label: "Up", good: false },
+      { m: "Average rating", a: "4.48", b: "4.34", label: "Down", good: false }
     ],
     trendNote: "2024 vs 2025, from the cleaned dataset (case-study data).",
     hypotheses: [
-      { team: "Finance", claim: "Discounts and refunds are reducing profitability.", verdict: "Not the main driver", tone: "no", evidence: "Overall discount rates stayed relatively stable. The fall in net revenue per consultation was associated mainly with a shift in geographic mix." },
-      { team: "Operations", claim: "Longer waiting times are driving patient abandonment.", verdict: "Supported", tone: "yes", evidence: "Average waits rose from 5.5 to 7.2 minutes, abandonment from 9.9% to 12.7%, and longer wait bands showed higher abandonment." },
-      { team: "Product", claim: "Technical reliability issues are hurting patient experience.", verdict: "Supported", tone: "yes", evidence: "The technical issue rate rose from 5.9% to 8.4%, with Android recording the highest rate of the three platforms." }
+      { team: "Finance", claim: "Discounts and refunds are reducing profitability.", verdict: "Mostly not the cause", tone: "no", evidence: "The discount rate was almost flat (17.3% → 17.6% of list price) and refunds are only ~2.4% of amount charged. The real story is market mix: the US ($31.52 per consultation) fell from 44% to 32% of volume while India ($3.70) rose from 15% to 19% and Brazil ($6.00) launched. Within established markets, value per consultation was flat to slightly up." },
+      { team: "Operations", claim: "Longer waiting times are driving patient abandonment.", verdict: "Right — a peak-hour capacity problem", tone: "yes", evidence: "Abandonment rises from 2.7% at 0–2 minutes to 58.8% at 26+ minutes. Waits peak at 19:00 (12.6 min, 21.1% abandonment) and 09:00 (9.8 min). India (9.4 min) and Brazil (9.0 min) have the worst queues." },
+      { team: "Product", claim: "Technical reliability issues are hurting patient experience.", verdict: "Right — specifically Android", tone: "yes", evidence: "Android's issue rate is 11.7% vs Web 5.2% and iOS 3.4%, and it worsened in 2025 (8.5% → 13.4%) while iOS and Web stayed flat. Worst in Brazil (17.5%) and India (15.5%)." }
     ],
     objectives: [
       "Investigate revenue leakage: discounts, refunds or market mix?",
       "Understand queue abandonment and its link to waiting times and demand.",
-      "Evaluate whether technical issues on Android, iOS and Web relate to falling satisfaction.",
+      "Evaluate whether technical issues on Android, iOS and Web relate to falling ratings.",
       "Improve data quality and build reliable healthcare performance indicators.",
       "Create interactive management dashboards.",
-      "Recommend evidence-based actions."
+      "Recommend evidence-based actions with measurable targets."
     ],
     stakeholders: [
       { name: "Executive Leadership", interest: "Where to invest to turn growth into value", power: "High", int: "High", q: "mc" },
@@ -49,86 +51,97 @@ window.caseStudies = {
     dataset: [
       { k: "Organisation", v: "Corran Health (virtual healthcare / HealthTech)" },
       { k: "Reporting period", v: "January 2024 – December 2025" },
-      { k: "Original records", v: "58,317 × 23 columns" },
+      { k: "Source", v: "58,317 consultation requests × 23 columns (uncleaned regional exports)" },
       { k: "Cleaned records", v: "56,497 consultations" },
-      { k: "Coverage", v: "8 markets · Android, iOS and Web" },
-      { k: "Contents", v: "Consultations, demographics, specialties, waits, technical issues, ratings, statuses, pricing, discounts and refunds" }
+      { k: "Coverage", v: "8 markets · 6 specialties · 4 plan types · Android, iOS and Web" },
+      { k: "Conventions", v: "Money in USD; times in local market time" }
     ],
     pipeline: {
-      issues: ["Duplicate consultation records", "Inconsistent country names", "Different spellings of consultation statuses", "Inconsistent platform names", "Financial values stored as text", "Missing monetary values", "Invalid patient ratings", "Incorrect date and time formats"],
-      actions: ["Removed duplicate records", "Standardised categorical values", "Corrected consultation statuses", "Converted financial values to numbers", "Handled missing monetary values", "Corrected invalid ratings", "Excluded cancelled consultations", "Fixed date and time formats", "Documented every step in a cleaning log"],
+      issues: ["236 duplicate Consultation IDs", "27 spelling variants of 8 market names", "Inconsistent platform, specialty, plan, age-group and status labels", "Currency stored as text (\"$\" / \"USD\")", "Blank list prices, discounts, charges and refunds", "5,050 invalid patient ratings (0 or above 5)", "1,584 cancelled consultations", "Dates and times stored as Excel serial numbers"],
+      actions: ["Removed duplicates, keeping the first occurrence (58,317 → 58,081)", "Mapped every category to a data dictionary (e.g. 27 market variants → 8)", "Normalised technical issue and follow-up values", "Converted text currency to numbers", "Set blank money fields to 0", "Blanked invalid ratings but kept the rows (19,030 rated)", "Removed cancelled consultations (58,081 → 56,497)", "Converted serial numbers to dates and times", "Documented all 9 steps in a cleaning log — original source untouched"],
       from: "58,317", to: "56,497",
       fields: [
-        { f: "Wait Minutes", p: "Measure patient waiting time" },
-        { f: "Wait Band", p: "Group consultations by waiting period" },
-        { f: "Session Minutes", p: "Measure consultation duration" },
-        { f: "Abandon Flag", p: "Identify abandoned consultations" },
-        { f: "Technical Issue Flag", p: "Identify consultations hit by technical problems" },
-        { f: "Refund Flag", p: "Identify refunded consultations" },
-        { f: "Net Revenue", p: "Revenue retained after refunds" }
+        { f: "Wait Minutes", x: "=ROUND((E2-D2)*1440,0)", p: "Queue exit minus request time, in minutes" },
+        { f: "Wait Band", x: "=IF(X2<=2,\"1. 0-2 min\",…)", p: "Six ordered wait bands" },
+        { f: "Session Minutes", x: "=IF(F2=\"\",\"\",ROUND((F2-E2)*1440,0))", p: "Consultation length; blank if never connected" },
+        { f: "Abandon Flag", x: "=IF(P2=\"Abandoned\",1,0)", p: "Average gives the abandonment rate" },
+        { f: "Tech Issue Flag", x: "=IF(O2=\"None\",0,1)", p: "Average gives the technical issue rate" },
+        { f: "Refund Flag", x: "=IF(V2>0,1,0)", p: "Average gives the refund rate" },
+        { f: "Net Revenue", x: "=U2-V2", p: "Amount charged minus refund — money Corran kept" },
+        { f: "Discount Rate (pivot field)", x: "='discount applied'/'list price'", p: "Total discount ÷ total list price per group" }
       ]
     },
     approach: [
       { name: "Problem Analysis", how: "Framed three competing leadership explanations as testable hypotheses." },
       { name: "Data Quality Audit", how: "Profiled 58,317 records for duplicates, inconsistencies and invalid values." },
-      { name: "Data Cleaning (Power Query)", how: "Standardised, converted and documented the dataset down to 56,497 valid consultations." },
-      { name: "Data Transformation", how: "Built calculated fields for waits, sessions, abandonment, technical issues, refunds and net revenue." },
-      { name: "PivotTable Analysis", how: "Built eight analytical PivotTable views across markets, platforms, plans and time." },
-      { name: "Dashboard Development", how: "Designed two interactive dashboards with market and platform filters." },
-      { name: "Evidence-Based Recommendations", how: "Tested each hypothesis and turned findings into prioritised actions." }
+      { name: "Data Cleaning", how: "Nine documented steps against a data dictionary, down to 56,497 valid consultations." },
+      { name: "Data Transformation", how: "Seven live-formula calculated columns plus a pivot calculated field." },
+      { name: "PivotTable Analysis", how: "Eight PivotTables (Q1–Q8) answering one business question each." },
+      { name: "Dashboard Development", how: "Two interactive dashboards driven by Market and Platform slicers." },
+      { name: "Evidence-Based Recommendations", how: "A verdict per hypothesis, four recommendations with targets, and stated limitations." }
     ],
     dashboards: [
-      { t: "Executive Performance & Revenue", image: "assets/images/dashboard-1.jpg", kpis: ["Total consultations", "Total net revenue", "Average waiting time", "Average patient rating"], visuals: ["Monthly consultation growth", "Net revenue per consultation by market", "Discount and refund rates", "Consultations by plan type"] },
-      { t: "Patient Experience & Technical Reliability", image: "assets/images/dashboard-2.jpg", kpis: ["Total consultations", "Total net revenue", "Average waiting time", "Average patient rating"], visuals: ["Average waiting time by hour", "Queue abandonment by wait band", "Technical issue rate by platform", "Patient ratings by technical issue type"] }
+      { t: "Executive Performance & Revenue", image: "assets/images/dashboard-1.jpg", kpis: ["Total consultations", "Total net revenue", "Average waiting time", "Average patient rating"], visuals: ["Q1 Monthly consultations, 2025 vs 2024", "Q2 Net revenue per consultation by market", "Q3 Discount and refund rate by market", "Q4 Consultations by plan type"] },
+      { t: "Patient Experience & Technical Reliability", image: "assets/images/dashboard-2.jpg", kpis: ["Total consultations", "Total net revenue", "Average waiting time", "Average patient rating"], visuals: ["Q5 Average wait by hour of day", "Q6 Abandonment rate by wait band", "Q7 Technical issue rate by platform", "Q8 Average rating by technical issue"] }
     ],
     dashboardsNote: "Both dashboards filter by market and platform using Excel slicers. Select a screenshot to view it full size.",
     findings: [
-      { t: "Growth outpaced value", stat: "+74% volume · $24.32 → $21.97", p: "Consultations rose sharply while net revenue per consultation fell — associated mainly with a change in geographic mix. India and Brazil earn far less per consultation than the other markets." },
-      { t: "Waits drove abandonment", stat: "5.5 → 7.2 min · 9.9% → 12.7%", p: "Waits peak around 09:00 and 19:00, and abandonment climbs steeply with wait time — from about 3% at 0–2 minutes to nearly 60% beyond 26 minutes. More clinicians at peak hours could reduce it." },
-      { t: "Reliability hurt experience", stat: "5.9% → 8.4% issue rate", p: "Technical issues rose overall, with Android the highest of the three platforms." },
-      { t: "Discounts weren't the problem", stat: "Stable discount rate", p: "Broad discount cuts would not fix falling revenue per consultation. Review revenue by market and plan first." }
+      { t: "Market mix, not discounts, cut value per consultation", stat: "US 44% → 32% of volume", p: "Low-price markets grew fastest: India ($3.70 per consultation) rose from 15% to 19% of volume and Brazil ($6.00) launched in April 2025. Established markets held steady (US $31.30 → $31.69)." },
+      { t: "Abandonment climbs steeply with waiting time", stat: "2.7% → 58.8% abandonment", p: "From 0–2 minute waits to 26+ minutes. Waits peak at 19:00 (12.6 min) and 09:00 (9.8 min), and every market's wait rose in 2025 — India's most (6.9 → 10.5 min)." },
+      { t: "Android is the reliability problem", stat: "11.7% vs 3.4% (iOS)", p: "Android worsened from 8.5% to 13.4% in 2025 while iOS and Web stayed flat, so this is not general growth strain. Worst in Brazil (17.5%) and India (15.5%)." },
+      { t: "Technical issues cost about 1.25 stars", stat: "4.48 → 3.22 rating", p: "Ratings drop from 4.48 with no issue to 3.22 with connection or video issues, and those consultations end as Dropped 20–22% of the time, against 0.25% with no issue." }
     ],
     recommendations: [
-      { t: "Improve Android reliability", d: "Prioritise investigation and resolution of recurring Android technical issues.", b: "Improved platform reliability and patient experience." },
-      { t: "Optimise clinician capacity", d: "Review staffing and availability at peak demand, especially in markets with longer waits.", b: "Shorter waits and less queue abandonment." },
-      { t: "Review market-level revenue", d: "Monitor net revenue per consultation by market; review pricing and discounts only where the data shows a problem.", b: "Better commercial decisions." },
-      { t: "Add performance controls for expansion", d: "Use operational and financial KPIs when evaluating new markets.", b: "More sustainable growth and service quality." }
+      { t: "Fix Android first", d: "Fund an Android reliability sprint before any new-market expansion, prioritising India and Brazil builds and devices. Connection, video and audio are the top issue types.", b: "Ratings recovery and fewer dropped consultations, without adding clinician cost." },
+      { t: "Staff the peaks, India and Brazil first", d: "Add clinician capacity at 18:00–20:00 and 09:00 local time, and offer a callback option for waits over 10 minutes.", b: "Waits under 6 minutes, where abandonment is ~5% instead of 13%+." },
+      { t: "Price the mix — don't chase discounts", d: "Don't fund a blanket discount cut. Set market-level contribution targets, review Brazil (33.5% discount, $6.00 net) and UAE (24.9%) discounts, and check Subscription economics ($17.77 net vs Insurer Network $28.98).", b: "Mix shift is no longer mistaken for leakage." },
+      { t: "Guardrails for growth", d: "Before launching a new market, require an Android issue rate under 6%, peak-hour waits under 6 minutes in the pilot, and a net-revenue-per-consultation floor.", b: "Growth that adds value instead of diluting it." }
     ],
-    outcomes: [
-      { t: "Understand operational performance", i: "eye" },
-      { t: "Identify revenue challenges", i: "trend" },
-      { t: "Investigate patient experience issues", i: "heart" },
-      { t: "Prioritise technology improvements", i: "check" },
-      { t: "Support evidence-based investment decisions", i: "shield" }
+    kpis: [
+      { m: "Android technical issue rate", base: "11.7%", target: "~3–4%", dir: "down", how: "Weekly by platform × market (Pivot_Q7)" },
+      { m: "Peak-hour wait", base: "12.6 min at 19:00", target: "< 6 min", dir: "down", how: "Weekly by hour (Pivot_Q5)" },
+      { m: "Queue abandonment", base: "12.7%", target: "~5%", dir: "down", how: "Weekly by wait band (Pivot_Q6)" },
+      { m: "Rating with a technical issue", base: "3.22–3.51", target: "Toward 4.48", dir: "up", how: "By issue type (Pivot_Q8)" },
+      { m: "Net revenue per consultation", base: "$21.97", target: "Floor per market", dir: "up", how: "Monthly by market (Pivot_Q2/Q3)" }
     ],
     outcomesTitle: "Business value demonstrated",
+    outcomes: [
+      { t: "Settled a three-way leadership disagreement with evidence", i: "search" },
+      { t: "Separated market mix from revenue leakage", i: "trend" },
+      { t: "Pinpointed where and when queues fail", i: "clock" },
+      { t: "Isolated the reliability problem to one platform", i: "check" },
+      { t: "Set measurable targets and growth guardrails", i: "shield" }
+    ],
+    caveat: "Training case study: these are analytical findings and recommendations, not evidence that Corran Health implemented the changes.",
+    limitations: [
+      "Only 19,030 of 56,497 patients (34%) left a rating, so averages may lean towards very happy or very unhappy patients.",
+      "List price is 0 for patients who never connected, so the discount rate is total discount ÷ total list price.",
+      "Times are local market time — the \"19:00 peak\" is the local evening in each market.",
+      "The analysis shows association, not proof of cause."
+    ],
     overview: [
       { i: "tag", k: "Category", v: "Excel Analytics · BI" },
       { i: "server", k: "Records analysed", v: "56,497" },
       { i: "eye", k: "Markets", v: "8" },
       { i: "search", k: "Hypotheses tested", v: "3" },
-      { i: "gauge", k: "Dashboards", v: "2" },
+      { i: "gauge", k: "Dashboards", v: "2 (8 pivots)" },
       { i: "check", k: "Recommendations", v: "4" }
     ],
-    caveat: "These are analytical findings and recommendations from a training case study — not evidence that Corran Health implemented the changes.",
     deliverables: [
-      { t: "Completed Excel capstone workbook", file: "" },
-      { t: "Data quality audit & cleaning log", anchor: "pipeline" },
-      { t: "Calculated fields", anchor: "pipeline" },
-      { t: "Eight analytical PivotTable views", anchor: "approach" },
+      { t: "Completed Excel capstone workbook", file: "assets/documents/Corran-Health-Excel-Capstone-Michael-Solomon.xlsx", kind: "Excel workbook · 16 MB", download: true },
       { t: "Executive performance dashboard", file: "assets/images/dashboard-1.jpg", kind: "Image" },
       { t: "Patient experience dashboard", file: "assets/images/dashboard-2.jpg", kind: "Image" },
-      { t: "Findings & management recommendations", anchor: "recommendations" }
+      { t: "Cleaning log & calculated fields", anchor: "pipeline" },
+      { t: "Findings & recommendations", anchor: "findings" },
+      { t: "KPI targets", anchor: "kpis" }
     ],
     skillGroups: [
-      { g: "Data analytics", items: ["Microsoft Excel", "Power Query", "Data Cleaning", "Data Transformation", "PivotTables", "PivotCharts", "Dashboard Development"] },
-      { g: "Business analysis", items: ["Problem Analysis", "Root Cause Investigation", "Hypothesis Testing", "KPI Development", "Business Performance Analysis", "Evidence-Based Recommendations"] },
+      { g: "Data analytics", items: ["Microsoft Excel", "Power Query", "Data Cleaning", "Data Dictionary", "Calculated Columns", "PivotTables", "PivotCharts", "Slicers", "Dashboard Development"] },
+      { g: "Business analysis", items: ["Problem Analysis", "Hypothesis Testing", "Root Cause Investigation", "KPI Development", "Business Performance Analysis", "Evidence-Based Recommendations"] },
       { g: "Healthcare & HealthTech", items: ["Virtual Healthcare Operations", "Patient Experience Analysis", "Healthcare Performance Monitoring", "Digital Platform Reliability", "Healthcare Revenue Analysis"] }
     ]
   },
 
-
-  /* ===================================================================== TELEMEDICINE */
   "telemedicine-platform": {
     summary: "End-to-end business analysis for City MedBridge Clinic, where rising demand had pushed appointment waits to 5 days and no-shows to 25%. The work ran from stakeholder analysis and current-state assessment through gap analysis, requirements engineering and a business case, to a prioritised product backlog, user stories and a three-sprint Agile delivery plan for a secure telemedicine platform with online booking, video consultations, e-prescriptions and EHR integration.",
     problem: "City MedBridge Clinic faced growing demand with limited appointment availability. Booking and rescheduling depended on telephone calls, communication between patients and clinicians was inefficient, and clinical and administrative teams were under increasing pressure — hurting patient experience, efficiency and access to care.",

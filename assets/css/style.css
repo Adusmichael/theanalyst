@@ -993,3 +993,9 @@ a.sd:hover .sd-go { color: var(--accent); }
 .dash-shot a:hover .dash-zoom, .dash-shot a:focus-visible .dash-zoom { opacity: 1; }
 @media (hover: none) { .dash-zoom { opacity: 1; } }
 .dash-stack .dash.has-img .dash-b .cs-bullets { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.xl-f { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; padding: 2px 6px; border-radius: 5px; background: var(--surface-2); color: var(--text); white-space: nowrap; }
+.b-muted .ci-s { color: var(--muted); }
+.del-dl { border-color: var(--accent); background: var(--accent-soft); }
+.del-dl small { color: var(--accent); font-weight: 600; }
+/* real screenshots as covers: keep the top-left (title and KPI strip) in view */
+.cs-banner img[src$=".jpg"], .project-thumb img[src$=".jpg"] { object-position: left top; }

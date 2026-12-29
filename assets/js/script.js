@@ -476,6 +476,7 @@
     x: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
     file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>',
     print: '<path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
     fish: '<path d="M3 12h14M7 12 4 7M7 12l-3 5M11 12 8 7M11 12l-3 5M15 12l-3-5M15 12l-3 5"/><path d="M17 9h4v6h-4z"/>',
     gap: '<path d="M3 7h7v10H3zM14 7h7v10h-7z"/><path d="M10 12h4" stroke-dasharray="2 2"/>',
     grid: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
@@ -579,8 +580,8 @@
         ((has(P.issues) || has(P.actions)) ? '<div class="pipe-cols">' +
           (has(P.issues) ? '<div><h3 class="cs-h3">' + ci("alert", "ci-s") + "Quality problems found</h3>" + bullets(P.issues, "x", "b-red") + "</div>" : "") +
           (has(P.actions) ? '<div><h3 class="cs-h3">' + ci("check", "ci-s") + "Cleaning actions</h3>" + bullets(P.actions, "check", "b-teal") + "</div>" : "") + "</div>" : "") +
-        (has(P.fields) ? '<h3 class="cs-h3">' + ci("list", "ci-s") + 'Calculated fields</h3><div class="tbl-wrap"><table class="cs-table"><thead><tr><th style="width:200px">Field</th><th>Business purpose</th></tr></thead><tbody>' +
-          P.fields.map(function (f) { return '<tr><td><b class="mono-f">' + esc(f.f) + "</b></td><td>" + esc(f.p) + "</td></tr>"; }).join("") + "</tbody></table></div>" : ""));
+        (has(P.fields) ? '<h3 class="cs-h3">' + ci("list", "ci-s") + 'Calculated fields</h3><div class="tbl-wrap"><table class="cs-table"><thead><tr><th style="width:190px">Field</th>' + (P.fields.some(function (f) { return has(f.x); }) ? "<th>Excel formula</th>" : "") + "<th>Business purpose</th></tr></thead><tbody>" +
+          P.fields.map(function (f) { return "<tr><td><b>" + esc(f.f) + "</b></td>" + (has(f.x) ? '<td><code class="xl-f">' + esc(f.x) + "</code></td>" : "") + "<td>" + esc(f.p) + "</td></tr>"; }).join("") + "</tbody></table></div>" : ""));
     }
     if (has(C.dashboards)) add("dashboards", "gauge", "Dashboards",
       '<div class="dash-grid' + (C.dashboards.some(function (d) { return has(d.image); }) ? " dash-stack" : "") + '">' + C.dashboards.map(function (db, i) {
@@ -643,6 +644,7 @@
 
     if (has(C.outcomes)) add("outcomes", "trend", C.outcomesTitle || "Expected outcomes",
       '<div class="out-grid">' + C.outcomes.map(function (o) { return '<div class="out">' + ci(o.i || "check") + "<b>" + esc(o.t) + "</b></div>"; }).join("") + "</div>" +
+      (has(C.limitations) ? '<h3 class="cs-h3">' + ci("info", "ci-s") + "Limitations</h3>" + bullets(C.limitations, "info", "b-muted") : "") +
       (has(C.caveat) ? '<p class="cs-caveat">' + ci("alert", "ci-s") + "<span>" + esc(C.caveat) + "</span></p>" : ""));
 
     if (has(C.risks)) add("risks", "shield", "Risks & mitigation",
@@ -662,7 +664,7 @@
 
     if (has(C.deliverables)) add("deliverables", "box", "Business analysis deliverables",
       '<div class="del-grid">' + C.deliverables.map(function (d) {
-        if (has(d.file)) return '<a class="del" href="' + esc(url(d.file)) + '" target="_blank" rel="noopener">' + ci("file") + "<span><b>" + esc(d.t) + "</b><small>" + esc(d.kind || "PDF") + ' · open ↗</small></span></a>';
+        if (has(d.file)) return '<a class="del' + (d.download ? " del-dl" : "") + '" href="' + esc(url(d.file)) + '"' + (d.download ? " download" : ' target="_blank" rel="noopener"') + ">" + ci(d.download ? "down" : "file") + "<span><b>" + esc(d.t) + "</b><small>" + esc(d.kind || "PDF") + (d.download ? " · download ↓" : " · open ↗") + "</small></span></a>";
         if (!has(d.anchor)) return '<div class="del del-soon">' + ci("file") + "<span><b>" + esc(d.t) + "</b><small>Download coming soon</small></span></div>";
         return '<a class="del" href="#' + esc(d.anchor) + '">' + ci("file") + "<span><b>" + esc(d.t) + '</b><small>On this page ↓</small></span></a>';
       }).join("") + "</div>");
@@ -694,6 +696,7 @@
         "<h1>" + esc(p.title) + "</h1>" +
         '<p class="print-by">' + esc(D.name || "") + " · " + esc((D.title || "").split("|")[0].trim()) + "</p>" +
         '<div class="cs-actions"><button class="btn btn-primary" type="button" id="cs-print">' + ci("print", "ci-btn") + "Download case study (PDF)</button>" +
+          ((C.deliverables || []).filter(function (d) { return d.download; }).map(function (d) { return '<a class="btn btn-ghost" href="' + esc(url(d.file)) + '" download>' + ci("down", "ci-btn") + "Download workbook</a>"; }).join("")) +
           '<a class="btn btn-ghost" href="#deliverables">' + ci("box", "ci-btn") + "View deliverables</a></div>" +
         '<div class="cs-banner"><img src="' + esc(url(p.image)) + '" alt=""><div class="ov-grid">' + ov + "</div></div>" +
       "</div></section>" +
